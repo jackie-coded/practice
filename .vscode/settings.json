@@ -1,0 +1,8 @@
+{
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "editor.formatOnSave": true,
+    "debug.terminal.clearBeforeReusing": true,
+    "code-runner.saveAllFilesBeforeRun": true
+}
