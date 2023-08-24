@@ -1,5 +1,5 @@
-AAA2345678
-Pat Smith
+jac2184409
+Jacqueline Arevalo
 
 # Edit this file and change the first line from AAA2345678 to your MEID
 # and the second line from Pat Smith to your name.

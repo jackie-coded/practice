@@ -11,10 +11,10 @@
 : # to run this file again to set your git config options in that directory.
 
 : # Remove :; from the next line, keep the quotes, change Pat Doe to your name
-:; git config user.name "Pat Doe"
+git config user.name "Jacqueline Arevalo"
 
 : # Remove :; from the next line, keep the quotes, change pat2345678@maricopa.edu to your email
-:; git config user.email "pat2345678@maricopa.edu"
+git config user.email "jac2184409@maricopa.edu"
 
 : # No changes needed on this line
 git config pull.rebase true
