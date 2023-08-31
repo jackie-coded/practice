@@ -28,7 +28,7 @@ public class WhileSwitchTrafficLight {
                     action = "you need an eye exam";
             }
             System.out.println(color + " light " + action);
-        } while (color != "red");
+        } while (!color.equals("red"));
 
         scnr.close();
     }
