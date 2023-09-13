@@ -22,8 +22,7 @@ public class SavingsAccount extends BankAccount {
         // We could use this.balance, but since the instance variable balance
         // is different from argument variable initialDeposit, we can omit
         // this. in front of balance.
-        // balance = initialDeposit;
-        initialDeposit = balance;
+        balance = initialDeposit;
         this.interestRate = interestRate;
 
         if (interestRate < 0 || interestRate > 0.1) {
@@ -43,11 +42,10 @@ public class SavingsAccount extends BankAccount {
      * public String getOwner() {
      * return owner;
      * }
-     * 
-     * public double getBalance() {
-     * return balance;
-     * }
      */
+    public double getBalance() {
+        return balance;
+    }
 
     public double getInterestRate() {
         return interestRate;
@@ -57,7 +55,9 @@ public class SavingsAccount extends BankAccount {
         if (amount < 0) {
             System.err.printf("Deposit $%.2f may not be negative\n", amount);
         } else {
+            System.out.println(balance);
             balance = balance + amount;
+            System.out.println(balance);
         }
     }
 
@@ -76,6 +76,7 @@ public class SavingsAccount extends BankAccount {
         deposit(getBalance() * interestRate / 12);
     }
 
+    @Override
     public String toString() {
         String result;
         // result = String.format("Account: %d Owner: %s Balance: $%.2f Interest:

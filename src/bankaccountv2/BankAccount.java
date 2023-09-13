@@ -1,6 +1,6 @@
 package bankaccountv2;
 
-public class BankAccount {
+public abstract class BankAccount {
     private int accountNumber;
     private String owner;
     private double balance;
@@ -21,6 +21,18 @@ public class BankAccount {
 
     public double getBalance() {
         return balance;
+    }
+
+    public void setAccountNumber(int accountNumber) {
+        this.accountNumber = accountNumber;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+
+    public void setBalance(double balance) {
+        this.balance = balance;
     }
 
     public String toString() {

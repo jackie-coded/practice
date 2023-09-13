@@ -20,8 +20,7 @@ public class CheckingAccount extends BankAccount {
 		// We could use this.balance, but since the instance variable balance
 		// is different from argument variable initialDeposit, we can omit
 		// "this." in front of balance.
-		// balance = initialDeposit;
-		initialDeposit = balance;
+		balance = initialDeposit;
 	}
 
 	/*
@@ -32,19 +31,18 @@ public class CheckingAccount extends BankAccount {
 	 * public String getOwner() {
 	 * return owner;
 	 * }
-	 * 
-	 * public double getBalance() {
-	 * return balance;
-	 * }
-	 * 
-	 * public void deposit(double amount) {
-	 * if (amount < 0) {
-	 * System.err.printf("Deposit $%.2f may not be negative\n", amount);
-	 * } else {
-	 * balance = balance + amount;
-	 * }
-	 * }
 	 */
+	public double getBalance() {
+		return balance;
+	}
+
+	public void deposit(double amount) {
+		if (amount < 0) {
+			System.err.printf("Deposit $%.2f may not be negative\n", amount);
+		} else {
+			balance = balance + amount;
+		}
+	}
 
 	public void withdraw(double amount) {
 		if (amount < 0) {
@@ -52,7 +50,9 @@ public class CheckingAccount extends BankAccount {
 		} else if (amount > balance) {
 			System.err.printf("Withdrawal $%.2f exceeds balance $%.2f\n", amount, balance);
 		} else {
+			System.out.println(balance);
 			balance = balance - amount;
+			System.out.println(balance);
 		}
 	}
 
@@ -61,6 +61,7 @@ public class CheckingAccount extends BankAccount {
 		System.out.printf("Pay to %s $%.2f\n", payee, amount);
 	}
 
+	@Override
 	public String toString() {
 		String result;
 		// result = String.format("Account: %d Owner: %s Balance: $%.2f", accountNumber,
