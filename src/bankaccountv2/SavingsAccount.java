@@ -1,8 +1,8 @@
 package bankaccountv2;
 
 public class SavingsAccount extends BankAccount {
-    private int accountNumber;
-    private String owner;
+    // private int accountNumber;
+    // private String owner;
     private double balance;
     // Interest rate stored as a decimal (e.g., 1% stored as 0.01)
     private double interestRate;
@@ -22,7 +22,9 @@ public class SavingsAccount extends BankAccount {
         // We could use this.balance, but since the instance variable balance
         // is different from argument variable initialDeposit, we can omit
         // this. in front of balance.
-        balance = initialDeposit;
+        // balance = initialDeposit;
+        initialDeposit = balance;
+        this.interestRate = interestRate;
 
         if (interestRate < 0 || interestRate > 0.1) {
             // No "this." here as we want the argument variable
@@ -33,17 +35,19 @@ public class SavingsAccount extends BankAccount {
         }
     }
 
-    public int getAccountNumber() {
-        return accountNumber;
-    }
-
-    public String getOwner() {
-        return owner;
-    }
-
-    public double getBalance() {
-        return balance;
-    }
+    /*
+     * public int getAccountNumber() {
+     * return accountNumber;
+     * }
+     * 
+     * public String getOwner() {
+     * return owner;
+     * }
+     * 
+     * public double getBalance() {
+     * return balance;
+     * }
+     */
 
     public double getInterestRate() {
         return interestRate;
@@ -74,8 +78,10 @@ public class SavingsAccount extends BankAccount {
 
     public String toString() {
         String result;
-        result = String.format("Account: %d  Owner: %s  Balance: $%.2f  Interest: %.1f%%",
-                accountNumber, owner, balance, interestRate * 100);
+        // result = String.format("Account: %d Owner: %s Balance: $%.2f Interest:
+        // %.1f%%",
+        // accountNumber, owner, balance, interestRate * 100);
+        result = super.toString() + String.format("  Interest: %.1f%%", interestRate * 100);
         return result;
     }
 }
