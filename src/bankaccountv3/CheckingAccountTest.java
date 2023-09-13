@@ -19,11 +19,13 @@ public class CheckingAccountTest {
 
     private CheckingAccount testAccount;
 
+    // Before everyone one of these tests a new checking sccount is created
     @BeforeEach
     public void init() {
         testAccount = new CheckingAccount(ACCOUNT_NUMBER, OWNER, INITIAL_BALANCE);
     }
 
+    // @Test is case-sensitive
     @Test
     public void givenTestAccount_whenGetAccountNumberCalled_thenAccountNumberReturned() {
         assertEquals(ACCOUNT_NUMBER, testAccount.getAccountNumber());

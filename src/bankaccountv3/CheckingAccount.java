@@ -14,7 +14,7 @@ public class CheckingAccount {
         }
         if (initialDeposit < 0) {
             throw new IllegalArgumentException(
-                    String.format("Initial deposit $.2f may not be negative", initialDeposit));
+                    String.format("Initial deposit $%.2f may not be negative", initialDeposit));
         }
 
         this.accountNumber = accountNumber;
