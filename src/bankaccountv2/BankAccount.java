@@ -1,14 +1,14 @@
 package bankaccountv2;
 
-public abstract class BankAccount {
+public class BankAccount {
     private int accountNumber;
     private String owner;
     private double balance;
 
     public BankAccount(int accountNumber, String owner, double balance) {
-        setAccountNumber(accountNumber);
-        setOwner(owner);
-        setBalance(balance);
+        this.accountNumber = accountNumber;
+        this.owner = owner;
+        this.balance = balance;
     }
 
     public int getAccountNumber() {
@@ -23,16 +23,22 @@ public abstract class BankAccount {
         return balance;
     }
 
-    public void setAccountNumber(int accountNumber) {
-        this.accountNumber = accountNumber;
+    public void deposit(double amount) {
+        if (amount < 0) {
+            System.err.printf("Deposit $%.2f may not be negative\n", amount);
+        } else {
+            balance = balance + amount;
+        }
     }
 
-    public void setOwner(String owner) {
-        this.owner = owner;
-    }
-
-    public void setBalance(double balance) {
-        this.balance = balance;
+    public void withdraw(double amount) {
+        if (amount < 0) {
+            System.err.printf("Withdrawal $%.2f may not be negative\n", amount);
+        } else if (amount > balance) {
+            System.err.printf("Withdrawal $%.2f exceeds balance $%.2f\n", amount, balance);
+        } else {
+            balance = balance - amount;
+        }
     }
 
     public String toString() {

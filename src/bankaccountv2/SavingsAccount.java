@@ -6,7 +6,6 @@ public class SavingsAccount extends BankAccount {
 
     public SavingsAccount(int accountNumber, String owner, double balance, double interestRate) {
         super(accountNumber, owner, balance);
-        setInterestRate(interestRate);
 
         if (interestRate < 0 || interestRate > 0.1) {
             // No "this." here as we want the argument variable
@@ -21,39 +20,13 @@ public class SavingsAccount extends BankAccount {
         return interestRate;
     }
 
-    public void setInterestRate(double interestRate) {
-        this.interestRate = interestRate;
-    }
-
-    public void deposit(double amount) {
-        if (amount < 0) {
-            System.err.printf("Deposit $%.2f may not be negative\n", amount);
-        } else {
-            setBalance(getBalance() + amount);
-        }
-    }
-
-    public void withdraw(double amount) {
-        if (amount < 0) {
-            System.err.printf("Withdrawal $%.2f may not be negative\n", amount);
-        } else if (amount > getBalance()) {
-            System.err.printf("Withdrawal $%.2f exceeds balance $%.2f\n", amount, getBalance());
-        } else {
-            setBalance(getBalance() - amount);
-        }
-    }
-
     public void earnInterest() {
         // When interest is compounded monthly, you get 1/12th the interest every month.
         deposit(getBalance() * interestRate / 12);
     }
 
-    @Override
     public String toString() {
         String result;
-        // result = String.format("Account: %d Owner: %s Balance: $%.2f Interest:
-        // %.1f%%",
-        // accountNumber, owner, balance, interestRate * 100);
         result = super.toString() + String.format("  Interest: %.1f%%", interestRate * 100);
         return result;
     }
