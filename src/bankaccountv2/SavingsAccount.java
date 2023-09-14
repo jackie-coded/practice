@@ -1,29 +1,12 @@
 package bankaccountv2;
 
 public class SavingsAccount extends BankAccount {
-    // private int accountNumber;
-    // private String owner;
-    private double balance;
     // Interest rate stored as a decimal (e.g., 1% stored as 0.01)
     private double interestRate;
 
-    public SavingsAccount(int accountNumber, String owner, double initialDeposit, double interestRate) {
-        super(accountNumber, owner, initialDeposit);
-
-        // Since accountNumber is both an instance variable (declared in the class)
-        // and an argument variable (declared in the method), we have to use
-        // this.accountNumber to get to the instance variable and just accountNumber by
-        // itself to get to the argument variable.
-        // this.accountNumber = accountNumber;
-
-        // Duplicate variable name, so "this." needed
-        // this.owner = owner;
-
-        // We could use this.balance, but since the instance variable balance
-        // is different from argument variable initialDeposit, we can omit
-        // this. in front of balance.
-        balance = initialDeposit;
-        this.interestRate = interestRate;
+    public SavingsAccount(int accountNumber, String owner, double balance, double interestRate) {
+        super(accountNumber, owner, balance);
+        setInterestRate(interestRate);
 
         if (interestRate < 0 || interestRate > 0.1) {
             // No "this." here as we want the argument variable
@@ -34,21 +17,12 @@ public class SavingsAccount extends BankAccount {
         }
     }
 
-    /*
-     * public int getAccountNumber() {
-     * return accountNumber;
-     * }
-     * 
-     * public String getOwner() {
-     * return owner;
-     * }
-     */
-    public double getBalance() {
-        return balance;
-    }
-
     public double getInterestRate() {
         return interestRate;
+    }
+
+    public void setInterestRate(double interestRate) {
+        this.interestRate = interestRate;
     }
 
     public void deposit(double amount) {

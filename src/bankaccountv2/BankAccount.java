@@ -6,9 +6,9 @@ public abstract class BankAccount {
     private double balance;
 
     public BankAccount(int accountNumber, String owner, double balance) {
-        this.accountNumber = accountNumber;
-        this.owner = owner;
-        this.balance = balance;
+        setAccountNumber(accountNumber);
+        setOwner(owner);
+        setBalance(balance);
     }
 
     public int getAccountNumber() {
