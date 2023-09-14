@@ -29,19 +29,17 @@ public class SavingsAccount extends BankAccount {
         if (amount < 0) {
             System.err.printf("Deposit $%.2f may not be negative\n", amount);
         } else {
-            System.out.println(balance);
-            balance = balance + amount;
-            System.out.println(balance);
+            setBalance(getBalance() + amount);
         }
     }
 
     public void withdraw(double amount) {
         if (amount < 0) {
             System.err.printf("Withdrawal $%.2f may not be negative\n", amount);
-        } else if (amount > balance) {
-            System.err.printf("Withdrawal $%.2f exceeds balance $%.2f\n", amount, balance);
+        } else if (amount > getBalance()) {
+            System.err.printf("Withdrawal $%.2f exceeds balance $%.2f\n", amount, getBalance());
         } else {
-            balance = balance - amount;
+            setBalance(getBalance() - amount);
         }
     }
 
