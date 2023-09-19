@@ -49,13 +49,29 @@ public class SimpleList2<T> {
      * Add the provided element to the beginning of the list.
      */
     public void addFirst(T element) {
+        for (int i = next; i > 0; i--) {
+            elements[i] = elements[i - 1];
+        }
+
+        // End: shift code
+        elements[0] = element;
+        next++;
     }
 
     /**
      * Remove and return the first element of the list.
      */
     public T removeFirst() {
+        T first = elements[0];
+        for (int i = 0; i < next - 1; i++) {
+            elements[i] = elements[i + 1];
+        }
+
+        // End: shift code
+        elements[next - 1] = null;
+        next--;
+
         // You will remove this return null; statement during development.
-        return null;
+        return first;
     }
 }
