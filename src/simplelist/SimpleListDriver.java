@@ -17,17 +17,18 @@ public class SimpleListDriver {
 		primes.append(11);
 		System.out.println(primes);
 
-		// System.out.println("char test");
+		System.out.println("char test");
 		// SimpleListChar letters = new SimpleListChar();
-		// letters.append('h');
-		// letters.append('e');
-		// letters.append('l');
-		// letters.append('l');
-		// letters.append('o');
-		// System.out.println(letters.size());
-		// System.out.println(letters);
-		// letters.set(0, 'j');
-		// System.out.println(letters);
+		SimpleList<Character> letters = new SimpleList<Character>();
+		letters.append('h');
+		letters.append('e');
+		letters.append('l');
+		letters.append('l');
+		letters.append('o');
+		System.out.println(letters.size());
+		System.out.println(letters);
+		letters.set(0, 'j');
+		System.out.println(letters);
 
 		System.out.println("double test");
 		// SimpleListDouble constants = new SimpleListDouble();
