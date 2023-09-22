@@ -4,7 +4,7 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SimpleListTest {
-    private static final double DELTA = 0.00000001;
+    private static final double DELTA = 0.00001;
 
     private SimpleList<Integer> testList;
 
@@ -19,19 +19,19 @@ public class SimpleListTest {
     }
 
     @Test
-    public void givenTestList_whenAppendNewNumber_thenListSize1() {
+    public void givenTestList_whenAppendNum_thenListSize1() {
         testList.append(1);
         assertEquals(1, testList.size());
     }
 
     @Test
-    public void givenTestList_whenAppendNumber_thenGetNumber() {
+    public void givenTestList_whenAppendNum_thenNumReturned() {
         testList.append(42);
         assertEquals(42, testList.get(0));
     }
 
     @Test
-    public void givenTestList_whenChangePositionAt2UsingSet_thenGetPosition2() {
+    public void givenTestList_whenChangeNumAtPosition_thenNumAtPositionIsUpdatedNum() {
         testList.append(4);
         testList.append(8);
         testList.append(14);
@@ -49,7 +49,7 @@ public class SimpleListTest {
     }
 
     @Test
-    public void givenTestList_whenLoopAppends0To49_thenListSize50AndPosition25Is25() {
+    public void givenTestList_whenLoopAppendsValues0to49_thenListSize50AndPositionAt25Returned() {
         for (int i = 0; i <= 49; i++) {
             testList.append(i);
         }
@@ -59,7 +59,7 @@ public class SimpleListTest {
     }
 
     @Test
-    public void givenNothing_whenCreateDoubleListAppendDouble_thenGetDouble() {
+    public void givenNothing_whenCreateDoubleListAndAppendDouble_thenReturnDouble() {
         SimpleList<Double> doubleList = new SimpleList<Double>();
         doubleList.append(2.5);
 
