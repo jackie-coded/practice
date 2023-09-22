@@ -4,7 +4,6 @@ public class SimpleListDriver {
 	public static void main(String[] args) {
 
 		System.out.println("int test");
-		// SimpleListInt primes = new SimpleListInt();
 		SimpleList<Integer> primes = new SimpleList<Integer>();
 		System.out.println(primes);
 		primes.append(1);
@@ -18,7 +17,6 @@ public class SimpleListDriver {
 		System.out.println(primes);
 
 		System.out.println("char test");
-		// SimpleListChar letters = new SimpleListChar();
 		SimpleList<Character> letters = new SimpleList<Character>();
 		letters.append('h');
 		letters.append('e');
@@ -31,7 +29,6 @@ public class SimpleListDriver {
 		System.out.println(letters);
 
 		System.out.println("double test");
-		// SimpleListDouble constants = new SimpleListDouble();
 		SimpleList<Double> constants = new SimpleList<Double>();
 		constants.append(Math.E);
 		constants.append(Math.PI);
@@ -43,7 +40,6 @@ public class SimpleListDriver {
 		System.out.println(constants);
 
 		System.out.println("String test");
-		// SimpleListString words = new SimpleListString();
 		SimpleList<String> words = new SimpleList<String>();
 		words.append("Your");
 		words.append("Success");
