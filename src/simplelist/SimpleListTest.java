@@ -19,19 +19,19 @@ public class SimpleListTest {
     }
 
     @Test
-    public void givenTestList_whenAppendNum_thenListSize1() {
+    public void givenTestList_whenAppendValue_thenListSize1() {
         testList.append(1);
         assertEquals(1, testList.size());
     }
 
     @Test
-    public void givenTestList_whenAppendNum_thenNumReturned() {
+    public void givenTestList_whenAppendValue_thenValueReturned() {
         testList.append(42);
         assertEquals(42, testList.get(0));
     }
 
     @Test
-    public void givenTestList_whenChangeNumAtPosition_thenNumAtPositionIsUpdatedNum() {
+    public void givenTestList_whenSetValueAtPosition_thenValueIsUpdated() {
         testList.append(4);
         testList.append(8);
         testList.append(14);
@@ -41,7 +41,7 @@ public class SimpleListTest {
     }
 
     @Test
-    public void givenTestList_whenSetPositionAt0_thenThrowsException() {
+    public void givenTestList_whenSetValueAtPosition0_thenThrowsException() {
 
         assertThrows(IndexOutOfBoundsException.class, () -> {
             testList.set(0, 10);
@@ -59,7 +59,7 @@ public class SimpleListTest {
     }
 
     @Test
-    public void givenNothing_whenCreateDoubleListAndAppendDouble_thenReturnDouble() {
+    public void givenNothing_whenCreateDoubleListAndAppendValue_thenReturnValue() {
         SimpleList<Double> doubleList = new SimpleList<Double>();
         doubleList.append(2.5);
 

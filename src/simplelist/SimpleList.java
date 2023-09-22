@@ -10,7 +10,6 @@ public class SimpleList<T> {
         next = 0;
     }
 
-    // changed return type to double
     public T get(int index) {
         if (index < 0 || index >= next) {
             throw new IndexOutOfBoundsException();
@@ -18,12 +17,10 @@ public class SimpleList<T> {
         return elements[index];
     }
 
-    // changed append(double element)
     public void append(T element) {
         elements[next++] = element;
     }
 
-    // Changed (int index, double element)
     public void set(int index, T element) {
         if (index < 0 || index >= next) {
             throw new IndexOutOfBoundsException();
