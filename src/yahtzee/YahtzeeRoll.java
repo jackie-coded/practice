@@ -24,7 +24,8 @@ public class YahtzeeRoll {
         // Be sure to store the values of d0 through d4 into whatever private
         // variable(s) you created above.
         diceRoll = new int[] { d0, d1, d2, d3, d4 };
-        sortArray();
+        Arrays.sort(diceRoll);
+        setCounts();
     }
 
     public int aces() {
@@ -114,29 +115,58 @@ public class YahtzeeRoll {
 
     public int fullHouse() {
         // 3 of one number and 2 of another, scores 25
-
-        return -1;
+        int result = 0;
+        if ((count1 == 3 || count2 == 3 || count3 == 3 || count4 == 3 || count5 == 3 || count6 == 3) &&
+                (count1 == 2 || count2 == 2 || count3 == 2 || count4 == 2 || count5 == 2 || count6 == 2)) {
+            result = 25;
+        }
+        return result;
     }
 
     public int smallStraight() {
         // 4 sequential dice, scores 30
-        return -1;
+        // 1234
+        // 2345
+        // 3456
+        for (int i = 0; i < diceRoll.length - 1; i++) {
+            if (diceRoll[0] == 1 && diceRoll[1] == 2 && diceRoll[2] == 3 && diceRoll[3] == 4) {
+                return 30;
+            } else if (diceRoll[1] == 1 && diceRoll[2] == 2 && diceRoll[3] == 3 && diceRoll[4] == 4) {
+                return 30;
+            } else if (diceRoll[1] == 2 && diceRoll[2] == 3 && diceRoll[3] == 4 && diceRoll[4] == 5) {
+                return 30;
+            } else if (diceRoll[1] == 3 && diceRoll[2] == 4 && diceRoll[3] == 5 && diceRoll[4] == 6) {
+                return 30;
+            }
+        }
+        return 0;
     }
 
     public int largeStraight() {
-        // 5 sequential dice, sum 30
-        return -1;
+        // 5 sequential dice, sum 40
+        // 12345
+        // 23456
+        for (int i = 0; i < diceRoll.length - 1; i++) {
+            if (diceRoll[0] == 1 && diceRoll[1] == 2 && diceRoll[2] == 3 && diceRoll[3] == 4 && diceRoll[4] == 5) {
+                return 40;
+            } else if (diceRoll[0] == 2 && diceRoll[1] == 3 && diceRoll[2] == 4 && diceRoll[3] == 5
+                    && diceRoll[4] == 6) {
+                return 40;
+            }
+        }
+        return 0;
     }
 
     public int yahtzee() {
         // all five dice the same, score 50
-        return -1;
+        if (count1 == 5 || count2 == 5 || count3 == 5 || count4 == 5 || count5 == 5 || count6 == 5) {
+            return 50;
+        }
+        return 0;
     }
 
-    // New method to sort array
-    public void sortArray() {
-        Arrays.sort(diceRoll);
-
+    // New method to take counts each of the numbers
+    public void setCounts() {
         for (int i = 0; i <= diceRoll.length - 1; i++) {
             switch (diceRoll[i]) {
                 case 1:
