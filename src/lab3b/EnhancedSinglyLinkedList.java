@@ -53,15 +53,44 @@ public class EnhancedSinglyLinkedList<E> {
     }
 
     public E second() {
-        return null;
+        if (size < 2) {
+            return null;
+        }
+        return head.getNext().getElement();
     }
 
     public E middle() {
-        return null;
+        Node<E> walk;
+
+        if (size < 1) {
+            return null;
+        }
+
+        walk = head;
+        for (int i = 0; i < (size - 1) / 2; i++) {
+            walk = walk.getNext();
+        }
+
+        return walk.getElement();
     }
 
     public E penultimate() {
-        return null;
+        Node<E> walk;
+
+        if (size < 2) {
+            return null;
+        }
+
+        walk = head;
+        // while (walk.getNext() != tail) {
+        // walk = walk.getNext();
+        // }
+
+        for (int i = 0; i < size - 2; i++) {
+            walk = walk.getNext();
+        }
+
+        return walk.getElement();
     }
 
     /**
