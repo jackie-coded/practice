@@ -166,7 +166,7 @@ public class YahtzeeRoll {
     }
 
     // New method to take counts each of the numbers
-    public void setCounts() {
+    private void setCounts() {
         for (int i = 0; i <= diceRoll.length - 1; i++) {
             switch (diceRoll[i]) {
                 case 1:
