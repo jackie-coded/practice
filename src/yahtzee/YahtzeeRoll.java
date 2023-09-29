@@ -125,9 +125,6 @@ public class YahtzeeRoll {
 
     public int smallStraight() {
         // 4 sequential dice, scores 30
-        // 1234
-        // 2345
-        // 3456
         for (int i = 0; i < diceRoll.length - 1; i++) {
             if (diceRoll[0] == 1 && diceRoll[1] == 2 && diceRoll[2] == 3 && diceRoll[3] == 4) {
                 return 30;
