@@ -92,7 +92,7 @@ public class YahtzeeRoll {
     }
 
     public int threeOfAKind() {
-        // if 3 of the same dice then add the sum of all
+        // if 3 of the same dice, then add the sum of all
         int result = 0;
         if (count1 >= 3 || count2 >= 3 || count3 >= 3 || count4 >= 3 || count5 >= 3 || count6 >= 3) {
             for (int i = 0; i <= diceRoll.length - 1; i++) {
@@ -103,7 +103,7 @@ public class YahtzeeRoll {
     }
 
     public int fourOfAKind() {
-        // if 4 of the same dice then add the sum of all
+        // if 4 of the same dice, then add the sum of all
         int result = 0;
         if (count1 >= 4 || count2 >= 4 || count3 >= 4 || count4 >= 4 || count5 >= 4 || count6 >= 4) {
             for (int i = 0; i <= diceRoll.length - 1; i++) {
@@ -141,8 +141,6 @@ public class YahtzeeRoll {
 
     public int largeStraight() {
         // 5 sequential dice, sum 40
-        // 12345
-        // 23456
         for (int i = 0; i < diceRoll.length - 1; i++) {
             if (diceRoll[0] == 1 && diceRoll[1] == 2 && diceRoll[2] == 3 && diceRoll[3] == 4 && diceRoll[4] == 5) {
                 return 40;
