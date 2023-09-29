@@ -126,13 +126,19 @@ public class YahtzeeRoll {
     public int smallStraight() {
         // 4 sequential dice, scores 30
         for (int i = 0; i < diceRoll.length - 1; i++) {
-            if (diceRoll[0] == 1 && diceRoll[1] == 2 && diceRoll[2] == 3 && diceRoll[3] == 4) {
+            if (diceRoll[0] == 1 && diceRoll[1] == 2 && diceRoll[2] == 3 && diceRoll[3] == 4 && diceRoll[4] == 5) {
                 return 30;
-            } else if (diceRoll[1] == 1 && diceRoll[2] == 2 && diceRoll[3] == 3 && diceRoll[4] == 4) {
+            } else if (diceRoll[0] == 2 && diceRoll[1] == 3 && diceRoll[2] == 4 && diceRoll[3] == 5
+                    && diceRoll[4] == 6) {
                 return 30;
-            } else if (diceRoll[1] == 2 && diceRoll[2] == 3 && diceRoll[3] == 4 && diceRoll[4] == 5) {
+            } else if ((diceRoll[0] == 1 && diceRoll[4] == 4)
+                    && (count1 == 2 || count2 == 2 || count3 == 2 || count4 == 2)) {
                 return 30;
-            } else if (diceRoll[1] == 3 && diceRoll[2] == 4 && diceRoll[3] == 5 && diceRoll[4] == 6) {
+            } else if ((diceRoll[0] == 2 && diceRoll[4] == 5)
+                    && (count2 == 2 || count3 == 2 || count4 == 2 || count5 == 2)) {
+                return 30;
+            } else if ((diceRoll[0] == 3 && diceRoll[4] == 5)
+                    && (count3 == 2 || count4 == 2 || count5 == 2 || count6 == 2)) {
                 return 30;
             }
         }
