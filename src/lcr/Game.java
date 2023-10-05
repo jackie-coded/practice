@@ -26,7 +26,7 @@ public class Game {
         System.out.println(this);
         // Add a loop here that calls takeTurn repeatedly, rotating through players each
         // time, until only one player remains.
-
+        takeTurn(null, null, null);
         // Replace the following with logic that determines which player that won and
         // return that player.
         return null;
