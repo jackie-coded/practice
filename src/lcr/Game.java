@@ -66,9 +66,6 @@ public class Game {
             System.out.print(die.toString());
             die.roll();
             if (die.isDot()) {
-                if (pot >= 1) {
-                    current.addChip();
-                }
             }
             if (die.isCenter()) {
                 pot++;
