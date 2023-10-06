@@ -29,20 +29,17 @@ public class Game {
         System.out.println(this);
         // Add a loop here that calls takeTurn repeatedly, rotating through players each
         // time, until only one player remains.
-        Player currentPlayer = playerList.first();
-        Player leftPlayer = playerList.last();
-        playerList.rotate();
-        Player rightPlayer = playerList.first();
-
-        for (int i = 1; i <= 5; i++) {
-            // Replace the following with logic that determines which player that won and
-            takeTurn(currentPlayer, leftPlayer, rightPlayer);
+        while (activePlayers > 0) {
+            Player rightPlayer = playerList.last();
+            Player currentPlayer = playerList.first();
             playerList.rotate();
+            Player leftPlayer = playerList.first();
+
             takeTurn(currentPlayer, leftPlayer, rightPlayer);
         }
-
+        // Replace the following with logic that determines which player that won and
         // return that player.
-        return currentPlayer;
+        return playerList.first();
     }
 
     // You must make changes in the takeTurn method.
@@ -79,9 +76,6 @@ public class Game {
             if (die.isRight()) {
                 current.subtractChip();
                 right.addChip();
-            }
-            if (current.getChips() == 0) {
-                activePlayers--;
             }
         }
 
