@@ -20,10 +20,15 @@ public class LCRDie {
 
     public void roll() {
         // add logic to roll the classic die here (just one line needed)
+        classicDie.roll();
     }
 
     public boolean isDot() {
+        int value = classicDie.getValue();
         // replace this so it returns true/false based on the rules at the top
+        if ((value == 1) || (value == 2) || (value == 3)) {
+            return true;
+        }
         return false;
     }
 
@@ -34,17 +39,35 @@ public class LCRDie {
 
     public boolean isCenter() {
         // replace this so it returns true/false based on the rules at the top
-        return false;
+        return classicDie.getValue() == 5;
     }
 
     public boolean isRight() {
         // replace this so it returns true/false based on the rules at the top
-        return false;
+        return classicDie.getValue() == 6;
     }
 
     public String toString() {
         // replace this so it returns "dot", "left", "center", or "right" depending on
         // the current value of the classic die
-        return "";
+        String result = "";
+
+        if (isDot()) {
+            result = " dot";
+        }
+
+        if (isLeft()) {
+            result = " left";
+        }
+
+        if (isCenter()) {
+            result = " center";
+        }
+
+        if (isRight()) {
+            result = " right";
+        }
+
+        return result;
     }
 }
