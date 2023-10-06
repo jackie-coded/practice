@@ -3,7 +3,7 @@
 
 package lcr;
 
-import lab3b.Day;
+// import lab3b.Day;
 
 public class Game {
     // The number of chips due to players rolling center
@@ -27,15 +27,19 @@ public class Game {
     // You must make changes in the play method
     public Player play() {
         System.out.println(this);
+        Player rightPlayer = playerList.last();
+        Player currentPlayer = playerList.first();
+        playerList.rotate();
+        Player leftPlayer = playerList.first();
         // Add a loop here that calls takeTurn repeatedly, rotating through players each
         // time, until only one player remains.
-        while (activePlayers > 0) {
-            Player rightPlayer = playerList.last();
-            Player currentPlayer = playerList.first();
-            playerList.rotate();
-            Player leftPlayer = playerList.first();
-
+        while (activePlayers != 1) {
+            // for (int i = 0; i < 5; i++) {
             takeTurn(currentPlayer, leftPlayer, rightPlayer);
+            rightPlayer = playerList.last();
+            currentPlayer = playerList.first();
+            playerList.rotate();
+            leftPlayer = playerList.first();
         }
         // Replace the following with logic that determines which player that won and
         // return that player.
@@ -44,9 +48,6 @@ public class Game {
 
     // You must make changes in the takeTurn method.
     private void takeTurn(Player current, Player left, Player right) {
-        System.out.print(current.toString());
-        System.out.print(die.toString() + "\n");
-
         // If the current player has no chips, return immediately
         if (current.getChips() == 0) {
             return;
@@ -60,26 +61,40 @@ public class Game {
             rolls = 3;
         }
 
+        System.out.print(current.toString());
         for (int i = 0; i < rolls; i++) {
+            System.out.print(die.toString());
             die.roll();
             if (die.isDot()) {
-                current.addChip();
+                if (pot >= 1) {
+                    current.addChip();
+                }
             }
             if (die.isCenter()) {
-                current.subtractChip();
                 pot++;
+                current.subtractChip();
+                if (current.getChips() == 0) {
+                    activePlayers--;
+                }
             }
             if (die.isLeft()) {
-                current.subtractChip();
                 left.addChip();
+                current.subtractChip();
+                if (current.getChips() == 0) {
+                    activePlayers--;
+                }
             }
             if (die.isRight()) {
-                current.subtractChip();
                 right.addChip();
+                current.subtractChip();
+                if (current.getChips() == 0) {
+                    activePlayers--;
+                }
             }
         }
 
         // Leave this as the last line to show the game state at this end of this turn
+        System.out.println();
         System.out.println(this);
     }
 
