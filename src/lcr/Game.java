@@ -34,7 +34,6 @@ public class Game {
         // Add a loop here that calls takeTurn repeatedly, rotating through players each
         // time, until only one player remains.
         while (activePlayers != 1) {
-            // for (int i = 0; i < 5; i++) {
             takeTurn(currentPlayer, leftPlayer, rightPlayer);
             rightPlayer = playerList.last();
             currentPlayer = playerList.first();
@@ -43,7 +42,7 @@ public class Game {
         }
         // Replace the following with logic that determines which player that won and
         // return that player.
-        return playerList.first();
+        return playerList.last();
     }
 
     // You must make changes in the takeTurn method.
