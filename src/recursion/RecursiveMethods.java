@@ -83,7 +83,7 @@ public class RecursiveMethods {
         if (list.isEmpty()) {
             throw new IllegalArgumentException("list cannot be empty");
         }
-        list.addFirst(list.last());
+        list.addLast(list.removeFirst());
     }
 
     static int testRun = 0;
