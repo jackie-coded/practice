@@ -7,6 +7,9 @@ public class RecursiveMethods {
     // May assume num >= 0
     // What happens if this method is called with a number < 0 ?
     public static int sum(int num) {
+        if (num < 0) {
+            throw new IllegalArgumentException("num must be >= 0");
+        }
         if (num == 0) {
             return 0;
         } else {
@@ -18,7 +21,13 @@ public class RecursiveMethods {
     // May assume num >= 1
     public static int factorial(int num) {
         // Replace the next line with code that recursively calls factorial
-        return -1;
+        if (num < 1) {
+            throw new IllegalArgumentException("num must be >= 1");
+        }
+        if (num == 1) {
+            return 1;
+        }
+        return num * factorial(num - 1);
     }
 
     // Implement integer exponents raising base to the power of exp
@@ -26,7 +35,13 @@ public class RecursiveMethods {
     public static int power(int base, int exp) {
         // Replace the next line with code that recursively calls power (don't use
         // Math.pow)
-        return -1;
+        if (exp < 0) {
+            throw new IllegalArgumentException("exp must be >= 0");
+        }
+        if (exp == 0) {
+            return 1;
+        }
+        return base * power(base, exp - 1);
     }
 
     // Implement Fibonacci sequence
@@ -36,7 +51,16 @@ public class RecursiveMethods {
     // May assume num >= 0
     public static int fib(int num) {
         // Replace the next line with code that recursively calls fib
-        return -1;
+        if (num < 0) {
+            throw new IllegalArgumentException("num must be >= 0");
+        }
+        if (num == 0) {
+            return 0;
+        }
+        if (num == 1) {
+            return 1;
+        }
+        return fib(num - 1) + fib(num - 2);
     }
 
     // Implement Euclidean Greatest Common Divisor (GCD)
@@ -44,7 +68,10 @@ public class RecursiveMethods {
     // gcd(y, x % y), otherwise
     public static int gcd(int x, int y) {
         // Replace the next line with code that recursively calls gcd
-        return -1;
+        if (y == 0) {
+            return x;
+        }
+        return gcd(y, x % y);
     }
 
     // Add logic to use recursion to reverse the provided list. You are not allowed
@@ -53,7 +80,10 @@ public class RecursiveMethods {
     // each a single time from inside this method. Your logic must be coded so it
     // can reverse a list of any size.
     public static void reverseList(SinglyLinkedList<Integer> list) {
-
+        if (list.isEmpty()) {
+            throw new IllegalArgumentException("list cannot be empty");
+        }
+        list.addFirst(list.last());
     }
 
     static int testRun = 0;

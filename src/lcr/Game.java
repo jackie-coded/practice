@@ -60,7 +60,6 @@ public class Game {
             rolls = 3;
         }
 
-        System.out.print(current.toString());
         for (int i = 0; i < rolls; i++) {
             System.out.print(die.toString());
             die.roll();
@@ -90,6 +89,7 @@ public class Game {
         }
 
         // Leave this as the last line to show the game state at this end of this turn
+        System.out.print(current.toString());
         System.out.println();
         System.out.println(this);
     }
