@@ -81,9 +81,13 @@ public class RecursiveMethods {
     // can reverse a list of any size.
     public static void reverseList(SinglyLinkedList<Integer> list) {
         if (list.isEmpty()) {
-            throw new IllegalArgumentException("list cannot be empty");
+            return;
+        } else {
+            Integer n = list.removeFirst();
+            reverseList(list);
+            list.addLast(n);
+            return;
         }
-        list.addLast(list.removeFirst());
     }
 
     static int testRun = 0;
