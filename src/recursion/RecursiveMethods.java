@@ -83,9 +83,9 @@ public class RecursiveMethods {
         if (list.isEmpty()) {
             return;
         } else {
-            Integer n = list.removeFirst();
+            int num = list.removeFirst();
             reverseList(list);
-            list.addLast(n);
+            list.addLast(num);
             return;
         }
     }
