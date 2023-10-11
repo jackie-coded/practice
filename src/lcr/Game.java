@@ -26,19 +26,14 @@ public class Game {
 
     // You must make changes in the play method
     public Player play() {
-        System.out.println(this);
-        Player rightPlayer = playerList.last();
-        Player currentPlayer = playerList.first();
-        playerList.rotate();
-        Player leftPlayer = playerList.first();
         // Add a loop here that calls takeTurn repeatedly, rotating through players each
         // time, until only one player remains.
         while (activePlayers != 1) {
-            takeTurn(currentPlayer, leftPlayer, rightPlayer);
-            rightPlayer = playerList.last();
-            currentPlayer = playerList.first();
+            Player leftPlayer = playerList.last();
+            Player currentPlayer = playerList.first();
             playerList.rotate();
-            leftPlayer = playerList.first();
+            Player rightPlayer = playerList.first();
+            takeTurn(currentPlayer, leftPlayer, rightPlayer);
         }
         // Replace the following with logic that determines which player that won and
         // return that player.
@@ -55,43 +50,47 @@ public class Game {
         // Add logic here to take a complete turn for the player. A complete turn
         // includes handling 1, 2, or 3 rolls of the die depending on how many chips the
         // player currently has.
+
         int rolls = current.getChips();
         if (current.getChips() >= 3) {
             rolls = 3;
         }
 
+        System.out.println(this);
+        System.out.print(current.toString());
         for (int i = 0; i < rolls; i++) {
-            System.out.print(die.toString());
             die.roll();
             if (die.isDot()) {
             }
             if (die.isCenter()) {
-                pot++;
                 current.subtractChip();
-                if (current.getChips() == 0) {
-                    activePlayers--;
+                pot++;
+                if (current.getChips() == 1) {
+                    activePlayers++;
                 }
             }
             if (die.isLeft()) {
-                left.addChip();
                 current.subtractChip();
-                if (current.getChips() == 0) {
-                    activePlayers--;
+                left.addChip();
+                if (current.getChips() == 1) {
+                    activePlayers++;
                 }
             }
             if (die.isRight()) {
-                right.addChip();
                 current.subtractChip();
-                if (current.getChips() == 0) {
-                    activePlayers--;
+                right.addChip();
+                if (current.getChips() == 1) {
+                    activePlayers++;
                 }
             }
+            if (current.getChips() == 0) {
+                activePlayers--;
+            }
+            System.out.print(die.toString());
         }
+        System.out.println();
 
         // Leave this as the last line to show the game state at this end of this turn
-        System.out.print(current.toString());
-        System.out.println();
-        System.out.println(this);
     }
 
     // Do not make any changes in toString.
