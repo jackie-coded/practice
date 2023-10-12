@@ -28,16 +28,22 @@ public class Game {
     public Player play() {
         // Add a loop here that calls takeTurn repeatedly, rotating through players each
         // time, until only one player remains.
+        System.out.println(this);
+
         while (activePlayers != 1) {
-            Player leftPlayer = playerList.last();
+            Player rightPlayer = playerList.last();
             Player currentPlayer = playerList.first();
             playerList.rotate();
-            Player rightPlayer = playerList.first();
+            Player leftPlayer = playerList.first();
             takeTurn(currentPlayer, leftPlayer, rightPlayer);
         }
         // Replace the following with logic that determines which player that won and
         // return that player.
-        return playerList.last();
+        while (playerList.first().getChips() == 0) {
+            playerList.rotate();
+        }
+
+        return playerList.first();
     }
 
     // You must make changes in the takeTurn method.
@@ -56,7 +62,6 @@ public class Game {
             rolls = 3;
         }
 
-        System.out.println(this);
         System.out.print(current.toString());
         for (int i = 0; i < rolls; i++) {
             die.roll();
@@ -65,21 +70,18 @@ public class Game {
             if (die.isCenter()) {
                 current.subtractChip();
                 pot++;
-                if (current.getChips() == 1) {
-                    activePlayers++;
-                }
             }
             if (die.isLeft()) {
                 current.subtractChip();
                 left.addChip();
-                if (current.getChips() == 1) {
+                if (left.getChips() == 1) {
                     activePlayers++;
                 }
             }
             if (die.isRight()) {
                 current.subtractChip();
                 right.addChip();
-                if (current.getChips() == 1) {
+                if (right.getChips() == 1) {
                     activePlayers++;
                 }
             }
@@ -91,6 +93,7 @@ public class Game {
         System.out.println();
 
         // Leave this as the last line to show the game state at this end of this turn
+        System.out.println(this);
     }
 
     // Do not make any changes in toString.

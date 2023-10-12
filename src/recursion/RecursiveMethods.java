@@ -54,11 +54,8 @@ public class RecursiveMethods {
         if (num < 0) {
             throw new IllegalArgumentException("num must be >= 0");
         }
-        if (num == 0) {
-            return 0;
-        }
-        if (num == 1) {
-            return 1;
+        if (num <= 1) {
+            return num;
         }
         return fib(num - 1) + fib(num - 2);
     }
