@@ -18,19 +18,42 @@ public class Balanced {
 
     public static boolean isMatched(String expression) {
         StackInterface<Character> buffer = new ArrayStack<>();
-        for (char c : expression.toCharArray()) {
-            switch (c) {
-                case '(':
-                    buffer.push(c);
-                    break;
-                case ')':
-                    if (buffer.isEmpty()) {
-                        return false;
-                    }
-                    if (buffer.pop() != '(') {
-                        return false;
-                    }
+        try {
+            for (char c : expression.toCharArray()) {
+                switch (c) {
+                    case '(':
+                    case '[':
+                    case '{':
+                        buffer.push(c);
+                        break;
+                    case ')':
+                        if (buffer.isEmpty()) {
+                            return false;
+                        }
+                        if (buffer.pop() != '(') {
+                            return false;
+                        }
+                        break;
+                    case ']':
+                        if (buffer.isEmpty()) {
+                            return false;
+                        }
+                        if (buffer.pop() != '[') {
+                            return false;
+                        }
+                        break;
+                    case '}':
+                        if (buffer.isEmpty()) {
+                            return false;
+                        }
+                        if (buffer.pop() != '{') {
+                            return false;
+                        }
+                        break;
+                }
             }
+        } catch (EmptyCollectionException e) {
+            return false;
         }
         return buffer.isEmpty();
     }
