@@ -9,7 +9,8 @@ public class PostfixDriver {
     /**
      * Reads and evaluates multiple postfix expressions.
      */
-    public static void main(String[] args) {
+    // added throws TooManyOperandsException
+    public static void main(String[] args) throws TooManyOperandsException {
         String expression, again;
         double result;
         DecimalFormat df = new DecimalFormat("#.#####");
@@ -35,6 +36,8 @@ public class PostfixDriver {
                 System.out.println();
                 System.out.println("That expression equals " + df.format(result));
             } catch (InvalidTokenException e) {
+                System.out.println("Error: " + e.getMessage());
+            } catch (EmptyCollectionException e) {
                 System.out.println("Error: " + e.getMessage());
             }
 

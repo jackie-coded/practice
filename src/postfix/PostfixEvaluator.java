@@ -2,6 +2,7 @@ package postfix;
 
 import java.util.Scanner;
 import stack.*;
+import java.lang.Math;
 
 public class PostfixEvaluator {
     private final static String ADD = "+";
@@ -9,6 +10,9 @@ public class PostfixEvaluator {
     private final static String MULTIPLY = "*";
     private final static String DIVIDE = "/";
     // TODO: Add constants here for the other operators
+    private final static String MODULO = "%";
+    private final static String POWER = "^";
+    private final static String UNARY = "~";
 
     public double evaluate(String expr) throws InvalidTokenException {
         StackInterface<Double> stack = new ArrayStack<>();
@@ -55,7 +59,9 @@ public class PostfixEvaluator {
         return (token.equals(ADD) ||
                 token.equals(SUBTRACT) ||
                 token.equals(MULTIPLY) ||
-                token.equals(DIVIDE));
+                token.equals(DIVIDE) ||
+                token.equals(MODULO) ||
+                token.equals(POWER));
     }
 
     private boolean isUnaryOperator(String token) {
@@ -90,6 +96,10 @@ public class PostfixEvaluator {
             case DIVIDE:
                 result = op1 / op2;
                 break;
+            case MODULO:
+                result = op1 % op2;
+            case POWER:
+                result = Math.pow(op1, op2);
         }
 
         return result;
