@@ -39,6 +39,8 @@ public class PostfixDriver {
                 System.out.println("Error: " + e.getMessage());
             } catch (EmptyCollectionException e) {
                 System.out.println("Error: " + e.getMessage());
+            } catch (TooManyOperandsException e) {
+                System.out.println("Error: " + e.getMessage());
             }
 
             System.out.print("Evaluate another expression [Y/N]? ");
