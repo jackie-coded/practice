@@ -56,7 +56,13 @@ public class PostfixEvaluator {
                     op1 = stack.pop();
                     result = evaluateTernaryOperator(token, op1, op2, op3);
                     stack.push(result);
-                } else {
+                }
+                /*
+                 * else if (stack.isEmpty()) {
+                 * throw new stack.EmptyCollectionException("Too few operands.");
+                 * }
+                 */
+                else {
                     throw new InvalidTokenException(("Invalid token: " + token));
                 }
             }
@@ -64,7 +70,6 @@ public class PostfixEvaluator {
 
         // TODO: Add some logic here to detect if there were too many operands and throw
         // TooManyOperandsException
-
         return (stack.pop());
     }
 
@@ -94,7 +99,7 @@ public class PostfixEvaluator {
     private boolean isTernaryOperator(String token) {
         // TODO: Change the return false to code that returns the result for the ternary
         // operator
-        return (token.equals(GREATERTHAN));
+        return false;
     }
 
     private double evaluateBinaryOperator(String operation, double op1, double op2) {
@@ -163,7 +168,7 @@ public class PostfixEvaluator {
     }
 
     private double evaluateUnaryOperator(String operation, double op1) {
-        // TODO: Replace return 0 with code similar to evaluateBinaryOperator\
+        // TODO: Replace return 0 with code similar to evaluateBinaryOperator
         double result = 0;
 
         switch (operation) {
@@ -186,9 +191,6 @@ public class PostfixEvaluator {
         // TODO: Replace return 0 with code similar to evaluateBinaryOperator
         double result = 0;
 
-        switch (operation) {
-
-        }
         return result;
     }
 
