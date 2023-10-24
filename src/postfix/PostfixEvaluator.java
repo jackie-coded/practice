@@ -99,7 +99,7 @@ public class PostfixEvaluator {
     private boolean isTernaryOperator(String token) {
         // TODO: Change the return false to code that returns the result for the ternary
         // operator
-        return false;
+        return token.equals(CONDITIONAL);
     }
 
     private double evaluateBinaryOperator(String operation, double op1, double op2) {
@@ -190,7 +190,11 @@ public class PostfixEvaluator {
     private double evaluateTernaryOperator(String operation, double op1, double op2, double op3) {
         // TODO: Replace return 0 with code similar to evaluateBinaryOperator
         double result = 0;
-
+        if (op1 != 0) {
+            result = op2;
+        } else {
+            result = op3;
+        }
         return result;
     }
 
