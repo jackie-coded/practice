@@ -145,7 +145,7 @@ public class PostfixEvaluator {
                 break;
 
             case EQUALTO:
-                if (Double.compare(op1, op2) == 0) {
+                if (op1 == op2) {
                     result = 1;
                 } else {
                     result = 0;
@@ -153,7 +153,7 @@ public class PostfixEvaluator {
                 break;
 
             case AND:
-                if (Double.compare(op1, op2) == 0) {
+                if (op1 != 0 && op2 != 0) {
                     result = 1;
                 } else {
                     result = 0;
@@ -161,7 +161,7 @@ public class PostfixEvaluator {
                 break;
 
             case OR:
-                if (Double.compare(op1, op2) != 0) {
+                if (op1 != 0 || op2 != 0) {
                     result = 1;
                 } else {
                     result = 0;
