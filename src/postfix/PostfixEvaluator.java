@@ -144,6 +144,14 @@ public class PostfixEvaluator {
                 }
                 break;
 
+            case EQUALTO:
+                if (Double.compare(op1, op2) == 0) {
+                    result = 1;
+                } else {
+                    result = 0;
+                }
+                break;
+
             case AND:
                 if (Double.compare(op1, op2) == 0) {
                     result = 1;
