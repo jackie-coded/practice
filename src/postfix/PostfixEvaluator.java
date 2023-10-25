@@ -65,7 +65,7 @@ public class PostfixEvaluator {
         // TODO: Add some logic here to detect if there were too many operands and throw
         // TooManyOperandsException
         if (stack.size() > 1) {
-            throw new EmptyCollectionException("Too few operands.");
+            throw new TooManyOperandsException("Too many operands.");
         }
         return (stack.pop());
     }
