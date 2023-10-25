@@ -145,7 +145,7 @@ public class PostfixEvaluator {
                 break;
 
             case AND:
-                if ((op1 == op2) && (op2 == op1)) {
+                if (op1 == op2) {
                     result = 1;
                 } else {
                     result = 0;
@@ -153,7 +153,7 @@ public class PostfixEvaluator {
                 break;
 
             case OR:
-                if ((op1 != op2) || (op2 != op1)) {
+                if (op1 != op2) {
                     result = 1;
                 } else {
                     result = 0;
