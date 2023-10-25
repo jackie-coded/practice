@@ -9,7 +9,6 @@ public class PostfixDriver {
     /**
      * Reads and evaluates multiple postfix expressions.
      */
-    // added throws TooManyOperandsException
     public static void main(String[] args) throws TooManyOperandsException {
         String expression, again;
         double result;
@@ -25,7 +24,7 @@ public class PostfixDriver {
             System.out.println("Each token must be an double or an operator (+,-,*,/)");
             expression = scnr.nextLine();
 
-            // TODO: Add logic somewhere in this section of the program to
+            // Add logic somewhere in this section of the program to
             // catch EmptyCollectionException and TooManyOperandsException
             // and print appropriate messages
             try {
@@ -38,7 +37,7 @@ public class PostfixDriver {
             } catch (InvalidTokenException e) {
                 System.out.println("Error: " + e.getMessage());
             } catch (EmptyCollectionException e) {
-                System.out.println("Error: " + e.getMessage());
+                System.out.println("Error: Too few operands");
             } catch (TooManyOperandsException e) {
                 System.out.println("Error: " + e.getMessage());
             }

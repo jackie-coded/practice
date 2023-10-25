@@ -9,7 +9,7 @@ public class PostfixEvaluator {
     private final static String SUBTRACT = "-";
     private final static String MULTIPLY = "*";
     private final static String DIVIDE = "/";
-    // TODO: Add constants here for the other operators
+    // Add constants here for the other operators
     private final static String MODULO = "%";
     private final static String POWER = "^";
     private final static String UNARY = "~";
@@ -43,13 +43,13 @@ public class PostfixEvaluator {
                     result = evaluateBinaryOperator(token, op1, op2);
                     stack.push(result);
                 } else if (isUnaryOperator(token)) {
-                    // TODO: Add code here similar to the code above but adjusted for unary
+                    // Add code here similar to the code above but adjusted for unary
                     // operators
                     op1 = stack.pop();
                     result = evaluateUnaryOperator(token, op1);
                     stack.push(result);
                 } else if (isTernaryOperator(token)) {
-                    // TODO: Add code here similar to the code above but adjusted for the ternary
+                    // Add code here similar to the code above but adjusted for the ternary
                     // operator
                     op3 = stack.pop();
                     op2 = stack.pop();
@@ -62,16 +62,16 @@ public class PostfixEvaluator {
             }
         }
 
-        // TODO: Add some logic here to detect if there were too many operands and throw
+        // Add some logic here to detect if there were too many operands and throw
         // TooManyOperandsException
         if (stack.size() > 1) {
-            throw new TooManyOperandsException("Too many operands.");
+            throw new TooManyOperandsException("Too many operands");
         }
         return (stack.pop());
     }
 
     private boolean isBinaryOperator(String token) {
-        // TODO: Expand this logic to recognize more binary operators
+        // Expand this logic to recognize more binary operators
         return (token.equals(ADD) ||
                 token.equals(SUBTRACT) ||
                 token.equals(MULTIPLY) ||
@@ -86,7 +86,7 @@ public class PostfixEvaluator {
     }
 
     private boolean isUnaryOperator(String token) {
-        // TODO: Change the return false to code that returns the result for unary
+        // Change the return false to code that returns the result for unary
         // operators
         return (token.equals(UNARY) ||
                 token.equals(FACTORIAL) ||
@@ -94,13 +94,13 @@ public class PostfixEvaluator {
     }
 
     private boolean isTernaryOperator(String token) {
-        // TODO: Change the return false to code that returns the result for the ternary
+        // Change the return false to code that returns the result for the ternary
         // operator
         return token.equals(CONDITIONAL);
     }
 
     private double evaluateBinaryOperator(String operation, double op1, double op2) {
-        // TODO: Expand this logic to handle more binary operators
+        // Expand this logic to handle more binary operators
         double result = 0;
 
         switch (operation) {
@@ -172,7 +172,7 @@ public class PostfixEvaluator {
     }
 
     private double evaluateUnaryOperator(String operation, double op1) {
-        // TODO: Replace return 0 with code similar to evaluateBinaryOperator
+        // Replace return 0 with code similar to evaluateBinaryOperator
         double result = 0;
 
         switch (operation) {
@@ -192,7 +192,7 @@ public class PostfixEvaluator {
     }
 
     private double evaluateTernaryOperator(String operation, double op1, double op2, double op3) {
-        // TODO: Replace return 0 with code similar to evaluateBinaryOperator
+        // Replace return 0 with code similar to evaluateBinaryOperator
         double result = 0;
         if (op1 != 0) {
             result = op2;
@@ -203,7 +203,6 @@ public class PostfixEvaluator {
     }
 
     private static double factorial(double num) {
-        // Replace the next line with code that recursively calls factorial
         if (num < 1) {
             throw new IllegalArgumentException("num must be >= 1");
         }
