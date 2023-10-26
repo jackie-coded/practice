@@ -42,7 +42,9 @@ public class FormatExamples {
 
         // This example uses the , flag to get commas for groups of three numbers to the
         // left of the decimal and .2 for two digits to the right of the decimal.
-        System.out.printf("Currency format: %,.2f\n", DOUBLE);
+        System.out.printf("currency format: %,.2f\n", DOUBLE);
+        // This example demonstrates display numbers in scientific notation.
+        System.out.printf("scientific notation: %.3e\n", DOUBLE);
         // This example shows that the , flags works with integers as well.
         System.out.printf("separated int: %,d\n", POS_INT);
         // This example shows how to print a number in hexadecimal, in this case using
