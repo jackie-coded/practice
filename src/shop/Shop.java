@@ -60,8 +60,8 @@ public class Shop {
 
             }
             // Once items are read create new text file to print out formatted list
-            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", "Dairy", "Deli", "Frozen", "Produce");
-            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
+            outFS.printf("%-18s %-18s %-18s %-18s\n", "Dairy", "Deli", "Frozen", "Produce");
+            outFS.printf("%-18s %-18s %-18s %-18s\n", SEP, SEP, SEP, SEP);
 
             while (!DairyQueue.isEmpty() && !DeliQueue.isEmpty() && !FrozenQueue.isEmpty()
                     && !ProduceQueue.isEmpty()) {

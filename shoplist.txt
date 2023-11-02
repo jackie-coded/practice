@@ -1,3 +1,3 @@
-Dairy               Deli                Frozen              Produce           
-================    ================    ================    ================  
+Dairy              Deli               Frozen             Produce           
+================   ================   ================   ================  
  butter             ham, deli style    peas               bananas          
