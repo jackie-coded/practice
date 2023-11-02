@@ -75,7 +75,6 @@ public class Shop {
                 outFS.printf("%-18s %-18s %-18s %-18s\n", DairyQueue.dequeue(),
                         DeliQueue.dequeue(),
                         FrozenQueue.dequeue(), ProduceQueue.dequeue());
-                outFS.close();
             }
         } catch (
 
