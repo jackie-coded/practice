@@ -1,5 +1,3 @@
-dairy    deli    frozen  produce
-front [  butter,  milk ] rear
-front [  ham, deli style,  cheese,  turkey ] rear
-front [  peas ] rear
-front [  bananas,  apples,  green beans ] rear
+Dairy               Deli                Frozen              Produce           
+================    ================    ================    ================  
+ butter             ham, deli style    peas               bananas          

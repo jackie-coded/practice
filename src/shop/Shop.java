@@ -1,9 +1,9 @@
 package shop;
 
 import java.io.File;
-import java.io.FileInputStream;
+//import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
+//import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
@@ -25,12 +25,13 @@ public class Shop {
         // Input file and output file
         String inputFileName = "shopitems.txt";
         String outputFileName = "shoplist.txt";
+        // 16 equal signs with 2 spaces
+        final String SEP = "================  ";
 
         try (
                 // Reads the file
                 Scanner inFS = new Scanner(new File(inputFileName));
                 PrintWriter outFS = new PrintWriter(outputFileName);) {
-            outFS.println("dairy    deli    frozen  produce");
 
             while (inFS.hasNextLine()) {
                 // If it is one of the categories enter in the queue
@@ -53,21 +54,29 @@ public class Shop {
                 }
                 // If area does not exist print warning
                 else {
-                    System.out.println(category + " is not a category.");
                     item = inFS.nextLine();
+                    System.out.println(category + " is not a valid area of the store," + item + " skipped");
                 }
 
             }
             // Once items are read create new text file to print out formatted list
-            outFS.println(DairyQueue);
-            outFS.println(DeliQueue);
-            outFS.println(FrozenQueue);
-            outFS.println(ProduceQueue);
+            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", "Dairy", "Deli", "Frozen", "Produce");
+            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
 
+            while (!DairyQueue.isEmpty() && !DeliQueue.isEmpty() && !FrozenQueue.isEmpty()
+                    && !ProduceQueue.isEmpty()) {
+                // while it is not empty dequeue
+                if ((DairyQueue.isEmpty()) || (DeliQueue.isEmpty()) || (FrozenQueue.isEmpty())
+                        || (ProduceQueue.isEmpty())) {
+                    continue;
+                } else {
+                    outFS.printf("%-18s %-18s %-18s %-18s\n", DairyQueue.dequeue(), DeliQueue.dequeue(),
+                            FrozenQueue.dequeue(), ProduceQueue.dequeue());
+                }
+                outFS.close();
+            }
         } catch (FileNotFoundException e) {
             System.out.println("File not found: " + e.getMessage());
         }
-        // TODO: Extra Credit
-
     }
 }
