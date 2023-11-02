@@ -1,16 +1,16 @@
 package shop;
 
 import java.io.File;
-import java.io.FileInputStream;
+//import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
+// import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
 import queue.ArrayQueue;
 import queue.QueueInterface;
-import queueexamples.Customer;
+// import queueexamples.Customer;
 
 public class Shop {
     // Allowed to add throws IOException
@@ -63,15 +63,9 @@ public class Shop {
             outFS.printf("%-18s  %-18s  %-18s  %-18s\n", "Dairy", "Deli", "Frozen", "Produce");
             outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
 
-            // need there to be a least 1 item
-
-            int count = 0;
             while (!DairyQueue.isEmpty() && !DeliQueue.isEmpty() && !FrozenQueue.isEmpty()
                     && !ProduceQueue.isEmpty()) {
-                count++;
-                System.out.println(count);
                 // while it is not empty dequeue
-
                 outFS.printf("%-18s %-18s %-18s %-18s\n", DairyQueue.dequeue(),
                         DeliQueue.dequeue(),
                         FrozenQueue.dequeue(), ProduceQueue.dequeue());
