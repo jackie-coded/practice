@@ -26,7 +26,7 @@ public class Shop {
         String inputFileName = "shopitems.txt";
         String outputFileName = "shoplist.txt";
         // 16 equal signs with 2 spaces
-        final String SEP = "================  ";
+        final String SEP = "================";
 
         try (
                 // Reads the file
@@ -60,16 +60,36 @@ public class Shop {
 
             }
             // Once items are read create new text file to print out formatted list
-            outFS.printf("%-18s %-18s %-18s %-18s\n", "Dairy", "Deli", "Frozen", "Produce");
-            outFS.printf("%-18s %-18s %-18s %-18s\n", SEP, SEP, SEP, SEP);
+            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", "Dairy", "Deli", "Frozen", "Produce");
+            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
 
-            while (!DairyQueue.isEmpty() && !DeliQueue.isEmpty() && !FrozenQueue.isEmpty()
-                    && !ProduceQueue.isEmpty()) {
-                // while it is not empty dequeue
-                outFS.printf("%-18s %-18s %-18s %-18s\n", DairyQueue.dequeue(),
-                        DeliQueue.dequeue(),
-                        FrozenQueue.dequeue(), ProduceQueue.dequeue());
+            // while it is not empty dequeue
+            while (!DairyQueue.isEmpty() || !DeliQueue.isEmpty() || !FrozenQueue.isEmpty()
+                    || !ProduceQueue.isEmpty()) {
+
+                while (!DairyQueue.isEmpty()) {
+                    outFS.printf("%-18s\n", DairyQueue.dequeue());
+                }
+                while (!DeliQueue.isEmpty()) {
+                    outFS.printf("%36s\n", DeliQueue.dequeue());
+                }
+                while (!FrozenQueue.isEmpty()) {
+                    outFS.printf("%54s\n", FrozenQueue.dequeue());
+                }
+                while (!ProduceQueue.isEmpty()) {
+                    outFS.printf("%72s\n", ProduceQueue.dequeue());
+                }
+                // outFS.printf("%-18s %-18s %-18s %-18s\n", DairyQueue.dequeue(),
+                // DeliQueue.dequeue(),
+                // FrozenQueue.dequeue(), ProduceQueue.dequeue());
+
+                outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
+                // outFS.printf("%-18s %-18s %-18s %-18s\n", DairyQueue.size(),
+                // DeliQueue.size(), FrozenQueue.size(),
+                // ProduceQueue.size());
+
             }
+
         } catch (
 
         FileNotFoundException e) {
