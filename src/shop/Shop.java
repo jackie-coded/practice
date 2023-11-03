@@ -28,6 +28,11 @@ public class Shop {
         // 16 equal signs with 2 spaces
         final String SEP = "================";
 
+        int dairyCount = 0;
+        int deliCount = 0;
+        int frozenCount = 0;
+        int produceCount = 0;
+
         try (
                 // Reads the file
                 Scanner inFS = new Scanner(new File(inputFileName));
@@ -42,15 +47,19 @@ public class Shop {
                 if (category.equals("dairy")) {
                     item = inFS.nextLine();
                     DairyQueue.enqueue(item);
+                    dairyCount++;
                 } else if (category.equals("deli")) {
                     item = inFS.nextLine();
                     DeliQueue.enqueue(item);
+                    deliCount++;
                 } else if (category.equals("frozen")) {
                     item = inFS.nextLine();
                     FrozenQueue.enqueue(item);
+                    frozenCount++;
                 } else if (category.equals("produce")) {
                     item = inFS.nextLine();
                     ProduceQueue.enqueue(item);
+                    produceCount++;
                 }
                 // If area does not exist print warning
                 else {
@@ -67,28 +76,58 @@ public class Shop {
             while (!DairyQueue.isEmpty() || !DeliQueue.isEmpty() || !FrozenQueue.isEmpty()
                     || !ProduceQueue.isEmpty()) {
 
-                while (!DairyQueue.isEmpty()) {
-                    outFS.printf("%-18s\n", DairyQueue.dequeue());
-                }
-                while (!DeliQueue.isEmpty()) {
-                    outFS.printf("%36s\n", DeliQueue.dequeue());
-                }
-                while (!FrozenQueue.isEmpty()) {
-                    outFS.printf("%54s\n", FrozenQueue.dequeue());
-                }
-                while (!ProduceQueue.isEmpty()) {
-                    outFS.printf("%72s\n", ProduceQueue.dequeue());
-                }
-                // outFS.printf("%-18s %-18s %-18s %-18s\n", DairyQueue.dequeue(),
-                // DeliQueue.dequeue(),
-                // FrozenQueue.dequeue(), ProduceQueue.dequeue());
+                String dairyItem = "";
+                String deliItem = "";
+                String frozenItem = "";
+                String produceItem = "";
 
-                outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
-                // outFS.printf("%-18s %-18s %-18s %-18s\n", DairyQueue.size(),
-                // DeliQueue.size(), FrozenQueue.size(),
-                // ProduceQueue.size());
+                if (DairyQueue.isEmpty()) {
+                    dairyItem = " ";
+                } else {
+                    dairyItem = DairyQueue.first();
+                }
 
+                if (DeliQueue.isEmpty()) {
+                    deliItem = " ";
+                } else {
+                    deliItem = DeliQueue.first();
+                }
+
+                if (FrozenQueue.isEmpty()) {
+                    frozenItem = " ";
+                } else {
+                    frozenItem = FrozenQueue.first();
+                }
+
+                if (ProduceQueue.isEmpty()) {
+                    produceItem = " ";
+                } else {
+                    produceItem = ProduceQueue.first();
+                }
+
+                outFS.printf("%-18s %-18s  %-18s  %-18s\n", dairyItem,
+                        deliItem, frozenItem,
+                        produceItem);
+
+                if (!DairyQueue.isEmpty()) {
+                    DairyQueue.dequeue();
+                }
+
+                if (!DeliQueue.isEmpty()) {
+                    DeliQueue.dequeue();
+                }
+
+                if (!FrozenQueue.isEmpty()) {
+                    FrozenQueue.dequeue();
+                }
+
+                if (!ProduceQueue.isEmpty()) {
+                    ProduceQueue.dequeue();
+                }
             }
+            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
+            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", dairyCount, deliCount, frozenCount, produceCount);
+            inFS.close();
 
         } catch (
 
