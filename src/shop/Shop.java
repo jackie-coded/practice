@@ -1,19 +1,15 @@
 package shop;
 
-import java.io.File;
-//import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-// import java.io.FileOutputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
 import queue.ArrayQueue;
 import queue.QueueInterface;
-// import queueexamples.Customer;
 
 public class Shop {
-    // Allowed to add throws IOException
     public static void main(String[] args) throws IOException {
         // 4 queques for each area
         QueueInterface<String> DairyQueue = new ArrayQueue<>();
@@ -21,10 +17,20 @@ public class Shop {
         QueueInterface<String> FrozenQueue = new ArrayQueue<>();
         QueueInterface<String> ProduceQueue = new ArrayQueue<>();
 
-        // add items to appropiate queue
         // Input file and output file
         String inputFileName = "shopitems.txt";
         String outputFileName = "shoplist.txt";
+
+        FileInputStream fis = null;
+        Scanner inFS = null;
+        FileOutputStream fos = null;
+        PrintWriter outFS = null;
+
+        fis = new FileInputStream(inputFileName);
+        inFS = new Scanner(fis);
+        fos = new FileOutputStream(outputFileName);
+        outFS = new PrintWriter(fos);
+
         // 16 equal signs with 2 spaces
         final String SEP = "================";
 
@@ -33,106 +39,101 @@ public class Shop {
         int frozenCount = 0;
         int produceCount = 0;
 
-        try (
-                // Reads the file
-                Scanner inFS = new Scanner(new File(inputFileName));
-                PrintWriter outFS = new PrintWriter(outputFileName);) {
+        // adds items to appropiate queue
+        while (inFS.hasNext()) {
+            String category = "";
+            category = inFS.next().strip();
+            String item = "";
 
-            while (inFS.hasNext()) {
-                // If it is one of the categories enter in the queue
-                String category = "";
-                category = inFS.next().strip();
-                String item = "";
-
-                if (category.equals("dairy")) {
+            switch (category) {
+                case "dairy":
                     item = inFS.nextLine().strip();
                     DairyQueue.enqueue(item);
                     dairyCount++;
-                } else if (category.equals("deli")) {
+                    break;
+                case "deli":
                     item = inFS.nextLine().strip();
                     DeliQueue.enqueue(item);
                     deliCount++;
-                } else if (category.equals("frozen")) {
+                    break;
+                case "frozen":
                     item = inFS.nextLine().strip();
                     FrozenQueue.enqueue(item);
                     frozenCount++;
-                } else if (category.equals("produce")) {
+                    break;
+                case "produce":
                     item = inFS.nextLine().strip();
                     ProduceQueue.enqueue(item);
                     produceCount++;
-                }
-                // If area does not exist print warning
-                else {
+                    break;
+                default:
                     item = inFS.nextLine();
                     System.out.println(category + " is not a valid area of the store," + item + " skipped");
-                }
-
             }
-            // Once items are read create new text file to print out formatted list
-            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", "Dairy", "Deli", "Frozen", "Produce");
-            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
 
-            // while it is not empty dequeue
-            while (!DairyQueue.isEmpty() || !DeliQueue.isEmpty() || !FrozenQueue.isEmpty()
-                    || !ProduceQueue.isEmpty()) {
-
-                String dairyItem = "";
-                String deliItem = "";
-                String frozenItem = "";
-                String produceItem = "";
-
-                if (DairyQueue.isEmpty()) {
-                    dairyItem = " ";
-                } else {
-                    dairyItem = DairyQueue.first();
-                }
-
-                if (DeliQueue.isEmpty()) {
-                    deliItem = " ";
-                } else {
-                    deliItem = DeliQueue.first();
-                }
-
-                if (FrozenQueue.isEmpty()) {
-                    frozenItem = " ";
-                } else {
-                    frozenItem = FrozenQueue.first();
-                }
-
-                if (ProduceQueue.isEmpty()) {
-                    produceItem = " ";
-                } else {
-                    produceItem = ProduceQueue.first();
-                }
-
-                outFS.printf("%-18s  %-18s  %-18s  %-18s\n", dairyItem,
-                        deliItem, frozenItem,
-                        produceItem);
-
-                if (!DairyQueue.isEmpty()) {
-                    DairyQueue.dequeue();
-                }
-
-                if (!DeliQueue.isEmpty()) {
-                    DeliQueue.dequeue();
-                }
-
-                if (!FrozenQueue.isEmpty()) {
-                    FrozenQueue.dequeue();
-                }
-
-                if (!ProduceQueue.isEmpty()) {
-                    ProduceQueue.dequeue();
-                }
-            }
-            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
-            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", dairyCount, deliCount, frozenCount, produceCount);
-            inFS.close();
-
-        } catch (
-
-        FileNotFoundException e) {
-            System.out.println("File not found: " + e.getMessage());
+            // if it is one of the categories enter in the queue
         }
+        // Once items are read create new text file to print out formatted list
+        outFS.printf("%-18s  %-18s  %-18s  %-18s\n", "Dairy", "Deli", "Frozen", "Produce");
+        outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
+
+        // while it is not empty dequeue
+        while (!DairyQueue.isEmpty() || !DeliQueue.isEmpty() || !FrozenQueue.isEmpty()
+                || !ProduceQueue.isEmpty()) {
+
+            String dairyItem = "";
+            String deliItem = "";
+            String frozenItem = "";
+            String produceItem = "";
+
+            if (DairyQueue.isEmpty()) {
+                dairyItem = " ";
+            } else {
+                dairyItem = DairyQueue.first();
+            }
+
+            if (DeliQueue.isEmpty()) {
+                deliItem = " ";
+            } else {
+                deliItem = DeliQueue.first();
+            }
+
+            if (FrozenQueue.isEmpty()) {
+                frozenItem = " ";
+            } else {
+                frozenItem = FrozenQueue.first();
+            }
+
+            if (ProduceQueue.isEmpty()) {
+                produceItem = " ";
+            } else {
+                produceItem = ProduceQueue.first();
+            }
+
+            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", dairyItem,
+                    deliItem, frozenItem,
+                    produceItem);
+
+            if (!DairyQueue.isEmpty()) {
+                DairyQueue.dequeue();
+            }
+
+            if (!DeliQueue.isEmpty()) {
+                DeliQueue.dequeue();
+            }
+
+            if (!FrozenQueue.isEmpty()) {
+                FrozenQueue.dequeue();
+            }
+
+            if (!ProduceQueue.isEmpty()) {
+                ProduceQueue.dequeue();
+            }
+        }
+        outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
+        outFS.printf("%-18s  %-18s  %-18s  %-18s\n", dairyCount, deliCount, frozenCount, produceCount);
+        inFS.close();
+        outFS.close();
+
     }
 }
