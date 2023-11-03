@@ -38,26 +38,26 @@ public class Shop {
                 Scanner inFS = new Scanner(new File(inputFileName));
                 PrintWriter outFS = new PrintWriter(outputFileName);) {
 
-            while (inFS.hasNextLine()) {
+            while (inFS.hasNext()) {
                 // If it is one of the categories enter in the queue
                 String category = "";
-                category = inFS.next();
+                category = inFS.next().strip();
                 String item = "";
 
                 if (category.equals("dairy")) {
-                    item = inFS.nextLine();
+                    item = inFS.nextLine().strip();
                     DairyQueue.enqueue(item);
                     dairyCount++;
                 } else if (category.equals("deli")) {
-                    item = inFS.nextLine();
+                    item = inFS.nextLine().strip();
                     DeliQueue.enqueue(item);
                     deliCount++;
                 } else if (category.equals("frozen")) {
-                    item = inFS.nextLine();
+                    item = inFS.nextLine().strip();
                     FrozenQueue.enqueue(item);
                     frozenCount++;
                 } else if (category.equals("produce")) {
-                    item = inFS.nextLine();
+                    item = inFS.nextLine().strip();
                     ProduceQueue.enqueue(item);
                     produceCount++;
                 }
@@ -105,7 +105,7 @@ public class Shop {
                     produceItem = ProduceQueue.first();
                 }
 
-                outFS.printf("%-18s %-18s  %-18s  %-18s\n", dairyItem,
+                outFS.printf("%-18s  %-18s  %-18s  %-18s\n", dairyItem,
                         deliItem, frozenItem,
                         produceItem);
 

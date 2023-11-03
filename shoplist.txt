@@ -1,7 +1,7 @@
 Dairy               Deli                Frozen              Produce           
 ================    ================    ================    ================  
- butter             ham, deli style     peas                bananas          
- milk               cheese                                  apples           
-                    turkey                                  green beans      
+butter              ham, deli style     peas                bananas           
+milk                cheese                                  apples            
+                    turkey                                  green beans       
 ================    ================    ================    ================  
 2                   3                   1                   3                 
