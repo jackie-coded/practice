@@ -11,7 +11,7 @@ import queue.QueueInterface;
 
 public class Shop {
     public static void main(String[] args) throws IOException {
-        // 4 queques for each area
+        // 4 queues for each area
         QueueInterface<String> DairyQueue = new ArrayQueue<>();
         QueueInterface<String> DeliQueue = new ArrayQueue<>();
         QueueInterface<String> FrozenQueue = new ArrayQueue<>();
@@ -31,7 +31,7 @@ public class Shop {
         fos = new FileOutputStream(outputFileName);
         outFS = new PrintWriter(fos);
 
-        // 16 equal signs with 2 spaces
+        // 16 equal signs
         final String SEP = "================";
 
         int dairyCount = 0;
@@ -45,6 +45,7 @@ public class Shop {
             category = inFS.next().strip();
             String item = "";
 
+            // if item is in one of the categories enter in the corresponding queue
             switch (category) {
                 case "dairy":
                     item = inFS.nextLine().strip();
@@ -71,13 +72,12 @@ public class Shop {
                     System.out.println(category + " is not a valid area of the store," + item + " skipped");
             }
 
-            // if it is one of the categories enter in the queue
         }
         // Once items are read create new text file to print out formatted list
         outFS.printf("%-18s  %-18s  %-18s  %-18s\n", "Dairy", "Deli", "Frozen", "Produce");
         outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
 
-        // while it is not empty dequeue
+        // while queues are not empty
         while (!DairyQueue.isEmpty() || !DeliQueue.isEmpty() || !FrozenQueue.isEmpty()
                 || !ProduceQueue.isEmpty()) {
 
@@ -86,6 +86,7 @@ public class Shop {
             String frozenItem = "";
             String produceItem = "";
 
+            // if queue is empty enter empty string
             if (DairyQueue.isEmpty()) {
                 dairyItem = " ";
             } else {
@@ -110,9 +111,7 @@ public class Shop {
                 produceItem = ProduceQueue.first();
             }
 
-            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", dairyItem,
-                    deliItem, frozenItem,
-                    produceItem);
+            outFS.printf("%-18s  %-18s  %-18s  %-18s\n", dairyItem, deliItem, frozenItem, produceItem);
 
             if (!DairyQueue.isEmpty()) {
                 DairyQueue.dequeue();
@@ -130,10 +129,12 @@ public class Shop {
                 ProduceQueue.dequeue();
             }
         }
+        // print count
         outFS.printf("%-18s  %-18s  %-18s  %-18s\n", SEP, SEP, SEP, SEP);
         outFS.printf("%-18s  %-18s  %-18s  %-18s\n", dairyCount, deliCount, frozenCount, produceCount);
+
+        // close scanners
         inFS.close();
         outFS.close();
-
     }
 }
