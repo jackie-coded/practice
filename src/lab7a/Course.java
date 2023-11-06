@@ -21,7 +21,7 @@ public class Course implements Comparable<Course> {
 
         // First compare the prefix. Since these are Strings, use their compareTo
         // method.
-        result = this.prefix.compareTo(otherCourse.prefix);
+        result = this.prefix.compareToIgnoreCase(otherCourse.prefix);
 
         // If the prefixes are identical, compare the numbers
         if (result == 0) {
@@ -29,6 +29,7 @@ public class Course implements Comparable<Course> {
             // The typical case is our number minus the other number
             // to make them sort from smallest to largest.
             result = this.number - otherCourse.number;
+            result = -result;
         }
 
         // result = -result;
