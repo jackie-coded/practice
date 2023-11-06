@@ -30,7 +30,7 @@ public class Date implements Comparable<Date> {
     }
 
     public String toString() {
-        return String.format("%d/%d/%d", day, month, year);
+        return String.format("%04d-%02d-%02d", year, month, day);
     }
 
 }
