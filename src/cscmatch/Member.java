@@ -1,14 +1,19 @@
 package cscmatch;
 
+import positionallist.*;
+
 public class Member {
     public static final int MIN_YEAR = 1;
     public static final int MAX_YEAR = 5;
     private String name;
     private int year;
 
+    private PositionalList<Interest> intrList;
+
     public Member(String name, int year) {
         setName(name);
         setYear(year);
+        intrList = new LinkedPositionalList<Interest>();
     }
 
     public static String validateName(String name) {
@@ -50,6 +55,12 @@ public class Member {
 
     public int getYear() {
         return year;
+    }
+
+    public Interest addInterest(String topic, int level) {
+        Interest interest = new Interest(topic, level);
+        intrList.addOrdered(interest);
+        return interest;
     }
 
     public String toString() {

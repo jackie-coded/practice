@@ -1,6 +1,6 @@
 package cscmatch;
 
-public class Interest {
+public class Interest implements Comparable<Interest> {
     public static final int MIN_LEVEL = 0;
     public static final int MAX_LEVEL = 10;
     private String topic;
@@ -50,6 +50,15 @@ public class Interest {
 
     public int getLevel() {
         return level;
+    }
+
+    public int compareTo(Interest otherIntr) {
+        int result;
+        result = otherIntr.level - this.level;
+        if (result == 0) {
+            result = this.topic.compareTo(otherIntr.topic);
+        }
+        return result;
     }
 
     public String toString() {
