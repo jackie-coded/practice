@@ -1,0 +1,60 @@
+package cscmatch;
+
+public class Interest {
+    public static final int MIN_LEVEL = 0;
+    public static final int MAX_LEVEL = 10;
+    private String topic;
+    private int level;
+
+    public Interest(String topic, int level) {
+        setTopic(topic);
+        setLevel(level);
+    }
+
+    public static String validateTopic(String topic) {
+        if (topic == null) {
+            return "Topic may not be null";
+        }
+        if (topic.isBlank()) {
+            return "Topic my not be blank";
+        }
+        return null;
+    }
+
+    public static String validateLevel(int level) {
+        if (level < MIN_LEVEL || level > MAX_LEVEL) {
+            return "Level " + level + " is invalid; please specify between " + MIN_LEVEL + "-" + MAX_LEVEL;
+        }
+        return null;
+    }
+
+    public void setTopic(String topic) {
+        String errMsg = validateTopic(topic);
+        if (errMsg != null) {
+            throw new IllegalArgumentException(errMsg);
+        }
+        this.topic = topic;
+    }
+
+    public void setLevel(int level) {
+        String errMsg = validateLevel(level);
+        if (errMsg != null) {
+            throw new IllegalArgumentException(errMsg);
+        }
+        this.level = level;
+    }
+
+    public String getTopic() {
+        return topic;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public String toString() {
+        String result = "Topic: " + topic + ", Level: " + level;
+        return result;
+    }
+
+}
