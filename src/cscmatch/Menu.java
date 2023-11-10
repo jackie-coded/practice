@@ -17,6 +17,40 @@ public class Menu {
 
     public void run() {
         System.out.println("Menu will appear here");
+        // add any variables you need here (you may not need any)
+        String prompt = "1. Load the Members\n" + "2. Save the Members\n" + "3. List All Members\n"
+                + "4. Add a Member\n" + "5. Remove a Member\n" + "6. List Member\n"
+                + "7. Add an Interest to a Member\n" + "8. Quit";
+
+        while (running) {
+            // add menu logic here (see below for details)
+            switch (getBoundedInt(prompt, 1, 8)) {
+                case 1:
+                    doLoadMembers();
+                    break;
+                case 2:
+                    doSaveMembers();
+                    break;
+                case 3:
+                    doListAllMembers();
+                    break;
+                case 4:
+                    doAddMember();
+                    break;
+                case 5:
+                    doRemoveMember();
+                    break;
+                case 6:
+                    doListMember();
+                    break;
+                case 7:
+                    doAddInterest();
+                    break;
+                case 8:
+                    doQuit();
+                    break;
+            }
+        }
     }
 
     private void doLoadMembers() {
@@ -62,7 +96,7 @@ public class Menu {
                 if (result >= min && result <= max) {
                     return result;
                 }
-                System.out.printf("Number must be between %d and %d and %d\n", min, max);
+                System.out.printf("Number must be between %d and %d\n", min, max);
             } else {
                 System.out.println("That is not a number");
                 scnr.nextLine();
