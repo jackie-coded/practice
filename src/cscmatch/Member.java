@@ -1,8 +1,9 @@
 package cscmatch;
 
+import java.util.Iterator;
 import positionallist.*;
 
-public class Member {
+public class Member implements Iterable<Interest> {
     public static final int MIN_YEAR = 1;
     public static final int MAX_YEAR = 5;
     private String name;
@@ -57,14 +58,31 @@ public class Member {
         return year;
     }
 
+    public String toString() {
+        String result = "";
+        result = "Name: " + name + ", Year: " + year + "\n";
+        for (Interest intr : intrList) {
+            result += "  " + intr.getTopic() + ": " + intr.getLevel() + "\n";
+        }
+        return result;
+    }
+
     public Interest addInterest(String topic, int level) {
         Interest interest = new Interest(topic, level);
         intrList.addOrdered(interest);
         return interest;
     }
 
-    public String toString() {
-        String result = "Name: " + name + ", Year: " + year;
-        return result;
+    public Interest findInterest(String topic) {
+        for (Interest intr : intrList) {
+            if (intr.getTopic().equals(topic)) {
+                return intr;
+            }
+        }
+        return null;
+    }
+
+    public Iterator<Interest> iterator() {
+        return intrList.iterator();
     }
 }
