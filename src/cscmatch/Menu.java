@@ -63,6 +63,7 @@ public class Menu {
 
     private void doListAllMembers() {
         System.out.println("List All Members");
+        System.out.println(mbrshp);
     }
 
     private void doAddMember() {
