@@ -92,6 +92,15 @@ public class Menu {
 
     private void doListMember() {
         System.out.println("List Member");
+        System.out.print("Enter name: ");
+        String name = scnr.nextLine();
+        Member mbr = mbrshp.findMember(name);
+        if (mbr == null) {
+            System.out.println("User could not be found");
+            return;
+        } else {
+            System.out.println(mbr);
+        }
     }
 
     private void doAddInterest() {
