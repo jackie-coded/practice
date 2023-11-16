@@ -66,7 +66,23 @@ public class Menu {
     }
 
     private void doAddMember() {
+        String errMsg;
         System.out.println("Add Member");
+        System.out.print("Name: ");
+        String name = scnr.nextLine();
+        Member mbr = mbrshp.findMember(name);
+        if (mbr != null) {
+            System.out.println("That member already exists");
+            return;
+        }
+        errMsg = Member.validateName(name);
+        if (errMsg != null) {
+            System.out.println(errMsg);
+            return;
+        }
+        int year = getBoundedInt("Year", Member.MIN_YEAR, Member.MAX_YEAR);
+        mbrshp.addMember(name, year);
+        unsavedChanges = true;
     }
 
     private void doRemoveMember() {
