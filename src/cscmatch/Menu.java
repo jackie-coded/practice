@@ -104,7 +104,25 @@ public class Menu {
     }
 
     private void doAddInterest() {
+        String errMsg;
         System.out.println("Add Interest");
+        System.out.print("Name: ");
+        String name = scnr.nextLine();
+        Member mbr = mbrshp.findMember(name);
+        if (mbr == null) {
+            System.out.println("That member does not exist");
+            return;
+        }
+        System.out.print("Topic: ");
+        String topic = scnr.nextLine();
+        errMsg = Interest.validateTopic(topic);
+        if (errMsg != null) {
+            System.out.println(errMsg);
+            return;
+        }
+        int level = getBoundedInt("Level: ", Interest.MIN_LEVEL, Interest.MAX_LEVEL);
+        mbr.addInterest(topic, level);
+        unsavedChanges = true;
     }
 
     private void doQuit() {
