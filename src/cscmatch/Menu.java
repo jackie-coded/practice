@@ -1,5 +1,6 @@
 package cscmatch;
 
+import java.util.Iterator;
 import java.util.Scanner;
 
 public class Menu {
@@ -88,6 +89,20 @@ public class Menu {
 
     private void doRemoveMember() {
         System.out.println("Remove Member");
+        System.out.print("Enter Name: ");
+        String name = scnr.nextLine();
+        Iterator<Member> iter = mbrshp.iterator();
+        while (iter.hasNext()) {
+            Member member1 = iter.next();
+            if (member1.getName().equals(name)) {
+                System.out.println("Found " + name);
+                iter.remove();
+                System.out.println("Removed " + name);
+                unsavedChanges = true;
+                return;
+            }
+        }
+        System.out.println("Could not find member" + name);
     }
 
     private void doListMember() {
