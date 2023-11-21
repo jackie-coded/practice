@@ -69,6 +69,18 @@ public class Member implements Iterable<Interest> {
 
     public Interest addInterest(String topic, int level) {
         Interest interest = new Interest(topic, level);
+        // call iter
+        Iterator<Interest> iter = intrList.iterator();
+        // loop through interests
+        while (iter.hasNext()) {
+            Interest interest1 = iter.next();
+            // if topic already exists
+            if (interest1.getTopic().equals(topic)) {
+                // remove both interests
+                iter.remove();
+            }
+        }
+        // add back new interest and level
         intrList.addOrdered(interest);
         return interest;
     }
