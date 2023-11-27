@@ -81,6 +81,7 @@ public class Menu {
         if (fileName.equals("")) {
             return;
         }
+
         try {
             mbrshp.save(fileName);
             unsavedChanges = false;
@@ -170,6 +171,17 @@ public class Menu {
 
     private void doQuit() {
         System.out.println("Quit");
+        // if there are unsaved changes warn the users
+        if (unsavedChanges) {
+
+            System.out.println("There are unsaved changes. Are you sure you want to quit? (Y/N)");
+            String input = scnr.nextLine();
+            // If N cancel the quit and return the user to the main menu
+            if (input.equalsIgnoreCase("N")) {
+                return;
+            }
+        }
+        // if Y or any other letter
         running = false;
     }
 
