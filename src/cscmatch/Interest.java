@@ -1,6 +1,8 @@
 package cscmatch;
 
-public class Interest implements Comparable<Interest> {
+import java.io.Serializable;
+
+public class Interest implements Comparable<Interest>, Serializable {
     public static final int MIN_LEVEL = 0;
     public static final int MAX_LEVEL = 10;
     private String topic;

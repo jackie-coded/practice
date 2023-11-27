@@ -1,9 +1,10 @@
 package cscmatch;
 
+import java.io.Serializable;
 import java.util.Iterator;
 import positionallist.*;
 
-public class Member implements Iterable<Interest> {
+public class Member implements Iterable<Interest>, Serializable {
     public static final int MIN_YEAR = 1;
     public static final int MAX_YEAR = 5;
     private String name;

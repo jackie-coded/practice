@@ -1,5 +1,6 @@
 package cscmatch;
 
+import java.io.IOException;
 import java.util.Iterator;
 import java.util.Scanner;
 
@@ -56,10 +57,37 @@ public class Menu {
 
     private void doLoadMembers() {
         System.out.println("Load Members");
+        System.out.println("Enter filename: ");
+        String fileName = scnr.nextLine();
+        if (fileName.equals("")) {
+            return;
+        }
+
+        try {
+            mbrshp = Membership.load(fileName);
+            unsavedChanges = false;
+            System.out.println("Load successful");
+        } catch (IOException e) {
+            System.out.println("Load failed: " + e.getMessage());
+        } catch (ClassNotFoundException e) {
+            System.out.println("Class not found: " + e.getMessage());
+        }
     }
 
     private void doSaveMembers() {
         System.out.println("Save Members");
+        System.out.println("Enter filename: ");
+        String fileName = scnr.nextLine();
+        if (fileName.equals("")) {
+            return;
+        }
+        try {
+            mbrshp.save(fileName);
+            unsavedChanges = false;
+            System.out.println("Save successful");
+        } catch (IOException e) {
+            System.out.println("Save failed: " + e.getMessage());
+        }
     }
 
     private void doListAllMembers() {
