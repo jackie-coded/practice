@@ -4,6 +4,9 @@ import java.io.IOException;
 import java.util.Iterator;
 import java.util.Scanner;
 
+import positionallist.LinkedPositionalList;
+import positionallist.PositionalList;
+
 public class Menu {
     private Membership mbrshp;
     private java.util.Scanner scnr;
@@ -146,7 +149,31 @@ public class Menu {
             System.out.println(mbr);
         }
 
-        // Compatibility compatibility = new Compatibility();
+        // use a linked positional list for compatibility
+        PositionalList<Compatibility> cmptList = new LinkedPositionalList<Compatibility>();
+        // Use membership iterator to iterate through all the members
+        for (Member otherMbr : mbrshp) {
+            // dont have to remove it if you never add it
+            // remove compatibility for its own member
+            if (otherMbr == mbr) {
+                continue;
+            }
+            // Create compatibility object for my member (the one you are listing) against
+            // all the other members
+            Compatibility compatibility = new Compatibility(mbr, otherMbr);
+            // store those into LinkedPositionalList
+            cmptList.addOrdered(compatibility);
+        }
+
+        System.out.println("Top 5 Matches:");
+        int count = 0;
+        for (Compatibility cmpt : cmptList) {
+            count++;
+            if (count > 5) {
+                continue;
+            }
+            System.out.println(cmpt.toString());
+        }
     }
 
     private void doAddInterest() {

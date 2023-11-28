@@ -11,8 +11,6 @@ public class Compatibility implements Comparable<Compatibility> {
         // loop through interests
         for (Interest otherMbrIntr : otherMbr) {
             if (myMbr.findInterest(otherMbrIntr.getTopic()) != null) {
-                // System.out.println(otherMbrIntr.getTopic());
-                // System.out.println(otherMbrIntr.getTopic());
                 Interest myMbrIntr = myMbr.findInterest(otherMbrIntr.getTopic());
                 // if they have the same interest, multiply
                 int result = myMbrIntr.getLevel() * otherMbrIntr.getLevel();
@@ -45,7 +43,7 @@ public class Compatibility implements Comparable<Compatibility> {
         result = otherCmpt.getScore() - this.score;
         if (result == 0) {
             // if 2 scores are the same, sort alphabetically based on the otherMbr name
-            result = this.otherMbr.getName().compareTo(otherMbr.getName());
+            result = this.otherMbr.getName().compareTo(otherCmpt.otherMbr.getName());
         }
         return result;
     }
