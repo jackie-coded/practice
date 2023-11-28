@@ -145,6 +145,8 @@ public class Menu {
         } else {
             System.out.println(mbr);
         }
+
+        // Compatibility compatibility = new Compatibility();
     }
 
     private void doAddInterest() {
