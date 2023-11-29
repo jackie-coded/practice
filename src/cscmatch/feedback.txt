@@ -1,0 +1,2 @@
+I made changes to the doQuit() method. It ignores case for for the prompt "There are unsaved changes. Are you sure you want to quit? (Y/N)". 
+User is able to enter N or n if they do not want to quit the program.
