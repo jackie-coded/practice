@@ -23,7 +23,7 @@ public class Menu {
     public void run() {
         System.out.println("Menu will appear here");
         // add any variables you need here (you may not need any)
-        String prompt = "1. Load the Members\n" + "2. Save the Members\n" + "3. List All Members\n"
+        String prompt = "Menu:\n" + "1. Load the Members\n" + "2. Save the Members\n" + "3. List All Members\n"
                 + "4. Add a Member\n" + "5. Remove a Member\n" + "6. List Member\n"
                 + "7. Add an Interest to a Member\n" + "8. Quit";
 
@@ -114,14 +114,14 @@ public class Menu {
             System.out.println(errMsg);
             return;
         }
-        int year = getBoundedInt("Year", Member.MIN_YEAR, Member.MAX_YEAR);
+        int year = getBoundedInt("Year: ", Member.MIN_YEAR, Member.MAX_YEAR);
         mbrshp.addMember(name, year);
         unsavedChanges = true;
     }
 
     private void doRemoveMember() {
         System.out.println("Remove Member");
-        System.out.print("Enter Name: ");
+        System.out.print("Enter member name: ");
         String name = scnr.nextLine();
         Iterator<Member> iter = mbrshp.iterator();
         while (iter.hasNext()) {
@@ -139,7 +139,7 @@ public class Menu {
 
     private void doListMember() {
         System.out.println("List Member");
-        System.out.print("Enter name: ");
+        System.out.print("Enter member name: ");
         String name = scnr.nextLine();
         Member mbr = mbrshp.findMember(name);
         if (mbr == null) {
@@ -172,14 +172,15 @@ public class Menu {
             if (count > 5) {
                 continue;
             }
-            System.out.println(cmpt.toString());
+            System.out.println(count + ". " + cmpt.toString());
         }
+        System.out.println();
     }
 
     private void doAddInterest() {
         String errMsg;
         System.out.println("Add Interest");
-        System.out.print("Name: ");
+        System.out.print("Enter member name: ");
         String name = scnr.nextLine();
         Member mbr = mbrshp.findMember(name);
         if (mbr == null) {
