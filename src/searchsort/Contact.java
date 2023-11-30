@@ -51,7 +51,7 @@ public class Contact implements Comparable<Contact> {
                     Objects.equals(lastName, otherContact.lastName) &&
                     Objects.equals(firstName, otherContact.firstName);
         }
-        return !result;
+        return result;
     }
 
     public int hashCode() {
