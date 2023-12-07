@@ -60,7 +60,6 @@ public class PostfixEvaluator {
                     throw new InvalidTokenException(("Invalid token: " + token));
                 }
             }
-            // parser.close();
         }
 
         // Add some logic here to detect if there were too many operands and throw

@@ -9,7 +9,7 @@ public class PostfixDriver {
         PostfixParser parser;
         ExpressionTree tree;
 
-        System.out.println("Postfix: First name Last name\n");
+        System.out.println("Postfix: Jacqueline Arevalo\n");
 
         do {
             System.out.println("Enter a valid postfix expression one token "

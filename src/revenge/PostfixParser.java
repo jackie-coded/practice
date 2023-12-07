@@ -23,6 +23,11 @@ public class PostfixParser {
                 operand1 = treeStack.pop();
                 result = new ExpressionTree(ExpressionToken.createOperator(first), operand1, operand2);
                 treeStack.push(result);
+            }
+            // if expression is a variable (letter a to z, lowercase)
+            else if (Character.isLetter(first)) {
+                result = new ExpressionTree(ExpressionToken.createVariable(first));
+                treeStack.push(result);
             } else {
                 result = new ExpressionTree(ExpressionToken.createConstant(Integer.parseInt(token)));
                 treeStack.push(result);

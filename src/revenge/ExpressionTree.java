@@ -6,7 +6,12 @@ import stack.LinkedStack;
 import stack.StackInterface;
 import tree.LinkedBinaryTree;
 
+//add scanner
+import java.util.Scanner;
+
 public class ExpressionTree extends LinkedBinaryTree<ExpressionToken> {
+    Scanner scnr = new Scanner(System.in);
+
     public ExpressionTree(ExpressionToken element) {
         this(element, null, null);
     }
@@ -31,11 +36,17 @@ public class ExpressionTree extends LinkedBinaryTree<ExpressionToken> {
             operand1 = evaluateNode(root.getLeft());
             operand2 = evaluateNode(root.getRight());
             result = computeTerm(element.getOperator(), operand1, operand2);
+        } else if (element.isVariable()) {
+            // edit for variables, ask the user
+            System.out.println("What is the value of " + element + " ?");
+            // TODO: Store new value of element
+            result = element.getVariable();
         } else {
             result = element.getConstant();
         }
 
         return result;
+
     }
 
     private static int computeTerm(char operator, int operand1, int operand2) {

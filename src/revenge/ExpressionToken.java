@@ -2,12 +2,13 @@ package revenge;
 
 public class ExpressionToken {
     private enum TokenType {
-        CONSTANT, OPERATOR
+        CONSTANT, OPERATOR, VARIABLE
     };
 
     private TokenType type;
     private int constant;
     private char operator;
+    private char variable;
 
     // Note how the constructor is private. This means that users of this class are
     // not allowed to use new ExpressionToken() directly. Instead, they must use one
@@ -31,12 +32,23 @@ public class ExpressionToken {
         return et;
     }
 
+    // Creates variable
+    public static ExpressionToken createVariable(char variable) {
+        ExpressionToken et = new ExpressionToken(TokenType.VARIABLE);
+        et.variable = variable;
+        return et;
+    }
+
     public boolean isConstant() {
         return (type == TokenType.CONSTANT);
     }
 
     public boolean isOperator() {
         return (type == TokenType.OPERATOR);
+    }
+
+    public boolean isVariable() {
+        return (type == TokenType.VARIABLE);
     }
 
     public int getConstant() {
@@ -47,10 +59,16 @@ public class ExpressionToken {
         return operator;
     }
 
+    public char getVariable() {
+        return variable;
+    }
+
     public String toString() {
         // The use of "" + is an easy, generic way to force char and int to String.
         if (isOperator()) {
             return "" + operator;
+        } else if (isVariable()) {
+            return "" + variable;
         } else {
             return "" + constant;
         }
