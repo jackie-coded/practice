@@ -6,6 +6,8 @@ import stack.LinkedStack;
 import stack.StackInterface;
 import tree.LinkedBinaryTree;
 
+//use hashmap for the bonus question
+
 //add scanner
 import java.util.Scanner;
 
@@ -37,16 +39,15 @@ public class ExpressionTree extends LinkedBinaryTree<ExpressionToken> {
             operand2 = evaluateNode(root.getRight());
             result = computeTerm(element.getOperator(), operand1, operand2);
         } else if (element.isVariable()) {
-            // edit for variables, ask the user
-            System.out.println("What is the value of " + element + " ?");
-            // TODO: Store new value of element
-            result = element.getVariable();
+            // ask user the value of the variable
+            System.out.println("What is the value of " + element + "?");
+            int varValue = scnr.nextInt();
+            result = varValue;
         } else {
             result = element.getConstant();
         }
 
         return result;
-
     }
 
     private static int computeTerm(char operator, int operand1, int operand2) {
@@ -70,11 +71,47 @@ public class ExpressionTree extends LinkedBinaryTree<ExpressionToken> {
         return result;
     }
 
+    // base case constant or variable
+    // recursive case operator
+    // incorporate paranthesis
+
     public String infix() {
         // You need to do something to how evaluate and evaluateNode work together.
         // Set up infix similar to evaluate and create a new infixNode method.
 
-        return "FIXME: replace with code to create infix expression";
+        // return "FIXME: replace with code to create infix expression";
+        ;
+        return "(" + infixNode(root) + ")";
+    }
+
+    // create infixNode method
+    private String infixNode(Node<ExpressionToken> root) {
+        String result = "", operand1, operand2;
+
+        ExpressionToken element;
+
+        element = root.getElement();
+
+        // base case constant
+        if (element.isConstant()) {
+            return Integer.toString(element.getConstant());
+        }
+
+        // base case variable
+        if (element.isVariable()) {
+            return Integer.toString(element.getVariable());
+        }
+
+        // recursive case operator
+        if (element.isOperator()) {
+            operand1 = Integer.toString(evaluateNode(root.getLeft()));
+            operand2 = Integer.toString(evaluateNode(root.getRight()));
+            result = operand1 + " " + element.getOperator() + " " + operand2;
+            return result;
+        } else {
+            // return result + infixNode(root);
+            return infixNode(root);
+        }
     }
 
     public String generateCode() {
