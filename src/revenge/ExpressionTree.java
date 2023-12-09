@@ -98,13 +98,12 @@ public class ExpressionTree extends LinkedBinaryTree<ExpressionToken> {
         }
         // base case variable
         if (element.isVariable()) {
-            return Integer.toString(element.getVariable());
+            return Character.toString(element.getVariable());
         }
         // recursive case operator
-        // if (element.isOperator()) {
         operand1 = infixNode(root.getLeft());
         operand2 = infixNode(root.getRight());
-        result = "(" + operand1 + " " + element.getOperator() + " " + operand2 + ")";
+        result = "(" + operand1 + element.getOperator() + operand2 + ")";
         return result;
     }
 
@@ -133,6 +132,9 @@ public class ExpressionTree extends LinkedBinaryTree<ExpressionToken> {
                     "    " + getOperation(element.getOperator()) + " " +
                     v + ", " + v + ", " + vr + "\n";
             putVar(vr);
+        } else if (element.isVariable()) {
+            code = "    la  " + "$at" + ", " + element.getVariable() + "\n" + "    lw  " + v + ", " + "0($at)"
+                    + "\n";
         } else {
             code = "    li  " + v + ", " + element.getConstant() + "\n";
         }
