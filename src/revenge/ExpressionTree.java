@@ -78,15 +78,15 @@ public class ExpressionTree extends LinkedBinaryTree<ExpressionToken> {
     public String infix() {
         // You need to do something to how evaluate and evaluateNode work together.
         // Set up infix similar to evaluate and create a new infixNode method.
-
         // return "FIXME: replace with code to create infix expression";
         ;
-        return "(" + infixNode(root) + ")";
+        return infixNode(root);
     }
 
     // create infixNode method
     private String infixNode(Node<ExpressionToken> root) {
-        String result = "", operand1, operand2;
+        String operand1, operand2;
+        String result;
 
         ExpressionToken element;
 
@@ -96,22 +96,16 @@ public class ExpressionTree extends LinkedBinaryTree<ExpressionToken> {
         if (element.isConstant()) {
             return Integer.toString(element.getConstant());
         }
-
         // base case variable
         if (element.isVariable()) {
             return Integer.toString(element.getVariable());
         }
-
         // recursive case operator
-        if (element.isOperator()) {
-            operand1 = Integer.toString(evaluateNode(root.getLeft()));
-            operand2 = Integer.toString(evaluateNode(root.getRight()));
-            result = operand1 + " " + element.getOperator() + " " + operand2;
-            return result;
-        } else {
-            // return result + infixNode(root);
-            return infixNode(root);
-        }
+        // if (element.isOperator()) {
+        operand1 = infixNode(root.getLeft());
+        operand2 = infixNode(root.getRight());
+        result = "(" + operand1 + " " + element.getOperator() + " " + operand2 + ")";
+        return result;
     }
 
     public String generateCode() {
