@@ -133,8 +133,8 @@ public class ExpressionTree extends LinkedBinaryTree<ExpressionToken> {
                     v + ", " + v + ", " + vr + "\n";
             putVar(vr);
         } else if (element.isVariable()) {
-            code = "    la  " + "$at" + ", " + element.getVariable() + "\n" + "    lw  " + v + ", " + "0($at)"
-                    + "\n";
+            code = "    la  " + "$at" + ", " + element.getVariable() + "\n"
+                    + "    lw  " + v + ", " + "0($at)" + "\n";
         } else {
             code = "    li  " + v + ", " + element.getConstant() + "\n";
         }
